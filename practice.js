@@ -1,0 +1,160 @@
+// One example per tense in each round. The first choice is the answer.
+const practice = (() => {
+  const groups = [
+    ['Usamos el presente simple para las rutinas.', [
+      ['Kiki ___ her bed every morning.', 'makes', 'make', 'making'],
+      ['We usually ___ tea after school.', 'drink', 'drinks', 'drinking'],
+      ['Every Sunday, my sister ___ her plants.', 'waters', 'water', 'watering'],
+      ['My cats always ___ on the rug.', 'sleep', 'sleeps', 'sleeping']
+    ]],
+    ['El pasado simple indica una acción terminada.', [
+      ['Yesterday I ___ a new lamp.', 'bought', 'buy', 'will buy'],
+      ['Last night Kiki ___ a letter.', 'wrote', 'writes', 'has written'],
+      ['We ___ the room last Saturday.', 'painted', 'paint', 'will paint'],
+      ['Two days ago, she ___ her slippers.', 'found', 'finds', 'has found']
+    ]],
+    ['El presente continuo describe lo que pasa ahora.', [
+      ['Look! The cat ___ with a ribbon right now.', 'is playing', 'played', 'was playing'],
+      ['Right now, we ___ the furniture.', 'are moving', 'moved', 'were moving'],
+      ['Listen! Kiki ___ a song right now.', 'is singing', 'sang', 'was singing'],
+      ['Right now, I ___ a pillow.', 'am sewing', 'sewed', 'was sewing']
+    ]],
+    ['El pasado continuo describe lo que estaba pasando en ese momento.', [
+      ['I ___ a book when the lights went out.', 'was reading', 'am reading', 'will read'],
+      ['We ___ dinner when the phone rang.', 'were cooking', 'are cooking', 'will cook'],
+      ['Kiki ___ when the alarm rang.', 'was sleeping', 'is sleeping', 'will sleep'],
+      ['At noon yesterday, they ___ the shelves.', 'were cleaning', 'are cleaning', 'will clean']
+    ]],
+    ['Usamos will y el verbo en su forma base para hablar del futuro.', [
+      ['Tomorrow I ___ a new rug.', 'will choose', 'chose', 'have chosen'],
+      ['Next week we ___ the café.', 'will visit', 'visited', 'have visited'],
+      ['Kiki ___ the flowers tomorrow morning.', 'will arrange', 'arranged', 'has arranged'],
+      ['Next month they ___ a tree.', 'will plant', 'planted', 'have planted']
+    ]]
+  ];
+
+  const themed = {
+    jardin: [
+      ['Chester usually ___ in the garden.', 'plays', 'play', 'playing'],
+      ['Yesterday Kiki ___ the roses.', 'watered', 'waters', 'will water'],
+      ['Look! The butterflies ___ around the flowers.', 'are flying', 'flew', 'were flying'],
+      ['We ___ a picnic when Chester arrived.', 'were preparing', 'are preparing', 'will prepare'],
+      ['Tomorrow I ___ new seeds.', 'will plant', 'planted', 'have planted']
+    ],
+    cafe: [
+      ['Kiki usually ___ the café at eight.', 'opens', 'open', 'opening'],
+      ['Yesterday we ___ a strawberry cake.', 'made', 'make', 'will make'],
+      ['Look! The milk ___ right now.', 'is bubbling', 'bubbled', 'was bubbling'],
+      ['I ___ tea when the bell rang.', 'was pouring', 'am pouring', 'will pour'],
+      ['Tomorrow my friend ___ the café.', 'will visit', 'visited', 'has visited']
+    ],
+    pociones: [
+      ['The moon jar ___ every night.', 'glows', 'glow', 'glowing'],
+      ['Last night Kiki ___ a golden key.', 'found', 'finds', 'will find'],
+      ['Look! The stars ___ right now.', 'are shining', 'were shining', 'shone'],
+      ['We ___ the shelves when the light went out.', 'were cleaning', 'are cleaning', 'will clean'],
+      ['Tomorrow I ___ the glass jar.', 'will open', 'opened', 'have opened']
+    ]
+  };
+
+  const dialog = document.querySelector('#quiz');
+  const toggle = document.querySelector('#practice');
+  const answers = document.querySelector('#answers');
+  const feedback = document.querySelector('#feedback');
+  const next = document.querySelector('#next');
+  const rounds = new Map();
+  const key = 'kiki.practice';
+  let active;
+  try { toggle.checked = localStorage.getItem(key) !== 'off'; } catch {}
+  toggle.onchange = () => {
+    try { localStorage.setItem(key, toggle.checked ? 'on' : 'off'); } catch {}
+    if (!toggle.checked) reset();
+  };
+
+  function shuffled(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function question(round) {
+    const [rule, [prompt, correct, ...others]] = round.questions[round.index];
+    document.querySelector('#quiz-title').textContent = '✦ Pregunta ' + (round.index + 1) + ' de 5';
+    document.querySelector('#sentence').textContent = prompt;
+    feedback.textContent = '';
+    next.hidden = true;
+    answers.replaceChildren();
+    for (const choice of shuffled([correct, ...others])) {
+      const button = document.createElement('button');
+      button.textContent = choice;
+      button.onclick = () => {
+        for (const option of answers.children) {
+          option.disabled = true;
+          if (option.textContent === correct) option.className = 'correct';
+        }
+        if (choice !== correct) {
+          round.errors++;
+          button.className = 'incorrect';
+        }
+        feedback.textContent = (choice === correct ? '¡Muy bien! ' : 'La respuesta es «' + correct + '». ') + rule;
+        round.index++;
+        if (round.index === 5) {
+          dialog.close();
+          round.ready = Date.now() + (round.errors ? 30000 : 0);
+          round.correction = feedback.textContent;
+          reveal(round);
+        } else {
+          next.hidden = false;
+          next.focus();
+        }
+      };
+      answers.append(button);
+    }
+    answers.firstElementChild.focus();
+  }
+
+  function reveal(round) {
+    clearTimeout(round.timer);
+    const remaining = Math.ceil((round.ready - Date.now()) / 1000);
+    if (remaining > 0) round.timer = setTimeout(() => reveal(round), 1000);
+    if (selected !== round.item || drag) return;
+    if (remaining > 0) {
+      message.textContent = round.correction + ' Pista en ' + remaining + ' s.';
+    } else {
+      render(true);
+      message.textContent = round.errors ? '¡Pista disponible!' : '¡5 de 5! ' + round.correction;
+    }
+  }
+
+  function request(item) {
+    if (!toggle.checked) return render(true);
+    const key = item.dataset.level + '/' + item.dataset.item;
+    if (!rounds.has(key)) {
+      const topic = themed[item.dataset.level];
+      const questions = shuffled(groups.map(([rule, examples], i) =>
+        [rule, topic && Math.random() < .5 ? topic[i] : shuffled(examples)[0]]));
+      rounds.set(key, { item, questions, index: 0, errors: 0 });
+    }
+    active = rounds.get(key);
+    active.item = item;
+    if (active.ready) return reveal(active);
+    dialog.showModal();
+    question(active);
+  }
+
+  next.onclick = () => question(active);
+  document.querySelector('#close-quiz').onclick = () => dialog.close();
+  function clear(item) {
+    const key = item.dataset.level + '/' + item.dataset.item;
+    clearTimeout(rounds.get(key)?.timer);
+    rounds.delete(key);
+  }
+  function reset() {
+    for (const round of rounds.values()) clearTimeout(round.timer);
+    rounds.clear();
+  }
+  return { request, clear, reset };
+})();

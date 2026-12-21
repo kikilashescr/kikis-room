@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171c3c">
+  <link rel="apple-touch-icon" href="generated_images/icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css?v=23">
+  <title>Kiki's Room</title>
+</head>
+<body>
+  <main class="home" id="home">
+    <img class="hero" src="generated_images/kiki-cozy.png" alt="Kiki abraza una estrella de peluche">
+    <div class="menu" id="menu">
+      <h1>Kiki’s<br>Room</h1>
+      <button class="primary" data-page="game">Jugar</button>
+      <button data-page="rooms">Habitaciones</button>
+      <button data-page="settings">Ajustes</button>
+    </div>
+    <section class="menu panel" id="rooms" hidden>
+      <h2>Habitaciones</h2>
+      <button data-page="game" data-level="0"></button>
+      <button data-page="game" data-level="1"></button>
+      <button data-page="game" data-level="2"></button>
+      <button data-page="game" data-level="3"></button>
+      <small>Próximamente<br>La Biblioteca de las Nubes<br>La Casita junto al Lago</small>
+      <button data-page="menu">Volver</button>
+    </section>
+    <section class="menu panel" id="settings" hidden>
+      <h2>Ajustes</h2>
+      <div id="secret-practice" hidden>
+        <h3>Secret settings</h3>
+        <label><input type="checkbox" id="practice" checked> Practicar inglés con las pistas</label>
+        <small>5 preguntas por pista. Si fallás alguna, la pista tarda 30 segundos.</small>
+        <label><input type="checkbox" id="unlock-all"> Desbloquear todos los niveles</label>
+        <small>Herramienta de testing.</small>
+        <label><input type="checkbox" id="show-all-hints"> Mostrar todas las ubicaciones</label>
+        <small>Herramienta de testing. Enseña todos los destinos.</small>
+        <label><input type="checkbox" id="show-solve-button"> Mostrar botón «Resolver nivel»</label>
+        <small>Herramienta de testing dentro de cada habitación.</small>
+        <button type="button" id="hide-secret">Ocultar Secret settings</button>
+      </div>
+      <label><input type="checkbox" id="still"> Reducir movimiento</label>
+      <button data-page="menu">Volver</button>
+    </section>
+  </main>
+  <main class="game-shell" id="game" hidden>
+    <header><button data-page="menu">‹ Inicio</button><h1>El rincón de Kiki</h1><button id="hint" aria-pressed="false">💡 Pista</button></header>
+    <section class="room" aria-label="El rincón de Kiki">
+      <img src="generated_images/atico.png" draggable="false" alt="Ático al atardecer con un ventanal a la izquierda">
+      <img class="guest" src="generated_images/kiki-cozy.png" alt="Kiki" draggable="false">
+    </section>
+    <section class="tray" aria-label="Objetos disponibles">
+      <div class="items"></div>
+    </section>
+    <button id="book-clue" hidden>Consultar el libro</button>
+    <p id="status" role="status">Abrí una caja para comenzar.</p>
+    <button id="advance" hidden></button>
+    <button id="solve-level" hidden>Resolver nivel</button>
+    <button id="again" hidden>Volver a jugar</button>
+  </main>
+  <dialog id="quiz" aria-labelledby="quiz-title">
+    <button id="close-quiz" aria-label="Volver al juego">×</button>
+    <strong id="quiz-title"></strong>
+    <p>Elegí la forma correcta del verbo.</p>
+    <h2 lang="en" id="sentence"></h2>
+    <div id="answers" lang="en"></div>
+    <p id="feedback" role="status"></p>
+    <button id="next" hidden>Siguiente</button>
+    <small>Si fallás alguna, la pista tarda 30 segundos. Podés seguir decorando.</small>
+  </dialog>
+  <script src="practice.js?v=23"></script>
+  <script src="levels.js?v=23"></script>
+  <script src="app.js?v=23"></script>
+</body>
+</html>

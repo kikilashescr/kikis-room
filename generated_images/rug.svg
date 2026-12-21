@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220">
+<radialGradient id="w"><stop stop-color="#cec2ef"/><stop offset="1" stop-color="#8970b4"/></radialGradient>
+<ellipse cx="300" cy="113" rx="296" ry="105" fill="#674c89"/>
+<ellipse cx="300" cy="107" rx="294" ry="103" fill="url(#w)" stroke="#ffda9b" stroke-width="7"/>
+<ellipse cx="300" cy="107" rx="263" ry="87" fill="none" stroke="#ffdcac" stroke-width="5" stroke-dasharray="10 6"/>
+<path fill="#ffe5ac" d="M300 38Q308 102 473 107Q308 112 300 176Q292 112 127 107Q292 102 300 38"/>
+</svg>
