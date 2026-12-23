@@ -77,11 +77,11 @@
     if (isNarrow && isPortrait) {
       reservedHeight = 316;
     } else if (isCompactHeight) {
-      reservedHeight = 258;
+      reservedHeight = 300;
     } else if (isPortrait) {
       reservedHeight = 290;
     } else {
-      reservedHeight = 278;
+      reservedHeight = 326;
     }
 
     const availableRoomHeight = Math.max(200, vh - reservedHeight);
