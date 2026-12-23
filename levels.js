@@ -740,8 +740,8 @@ const KikiLevels = (() => {
           bgPosition: 'left center',
           bgSize: '200% 100%',
           left: 78,
-          bottom: 18,
-          height: 27,
+          bottom: 27,
+          height: 26,
           aspectRatio: '724 / 1086',
           flipX: true
         }
@@ -754,27 +754,27 @@ const KikiLevels = (() => {
         butterflies: ['Mariposas', 10]
       },
       alternatives: {
-        gloves: [67, 72],
-        plant: [76, 37],
-        blanket: [43, 70]
+        gloves: [29, 71],
+        plant: [33, 35],
+        blanket: [39, 64]
       },
       pieces: [
-        { id: 'bench', label: 'Banco', box: 'furniture', crop: [0, 0, 315, 312], bounds: [14, 48, 25, 22] },
-        { id: 'table', label: 'Mesa de té', box: 'furniture', crop: [315, 0, 315, 312], bounds: [39, 52, 22, 19] },
-        { id: 'trellis', label: 'Arco de rosas', box: 'furniture', crop: [630, 0, 315, 312], bounds: [27, 19, 22, 25] },
-        { id: 'watering', label: 'Regadera', box: 'furniture', crop: [945, 0, 315, 312], bounds: [66, 59, 9, 13] },
-        { id: 'fountain', label: 'Fuente', box: 'garden', crop: [0, 312, 315, 312], bounds: [74, 50, 18, 18] },
-        { id: 'wheelbarrow', label: 'Carretilla', box: 'garden', crop: [315, 312, 315, 312], bounds: [8, 59, 20, 17] },
-        { id: 'tools', label: 'Herramientas', box: 'garden', crop: [630, 312, 315, 312], bounds: [18, 72, 12, 12] },
-        { id: 'gloves', label: 'Guantes', box: 'garden', crop: [945, 312, 315, 312], bounds: [55, 72, 10, 9] },
-        { id: 'birdhouse', label: 'Casita de pájaros', box: 'picnic', crop: [0, 624, 315, 312], bounds: [9, 32, 11, 17] },
-        { id: 'butterfly', label: 'Mariposario', box: 'picnic', crop: [315, 624, 315, 312], bounds: [50, 30, 16, 20] },
-        { id: 'plant', label: 'Plantita', box: 'picnic', crop: [630, 624, 315, 312], bounds: [84, 38, 9, 15] },
-        { id: 'seeds', label: 'Semillas', box: 'picnic', crop: [945, 624, 315, 312], bounds: [61, 22, 9, 10] },
-        { id: 'blanket', label: 'Manta', box: 'butterflies', crop: [315, 936, 315, 311], bounds: [36, 70, 26, 14] },
-        { id: 'berries', label: 'Fresas', box: 'butterflies', crop: [630, 936, 315, 311], bounds: [49, 61, 13, 12] },
-        { id: 'chester', label: 'Chester', box: 'butterflies', crop: null, image: 'generated_images/chester.png', bounds: [63, 65, 12, 16] },
-        { id: 'flags', label: 'Banderines', box: 'butterflies', crop: [945, 936, 315, 311], bounds: [34, 10, 35, 10] }
+        { id: 'bench', label: 'Banco', box: 'furniture', crop: [0, 0, 315, 312], bounds: [18, 41, 22, 20] },
+        { id: 'table', label: 'Mesa de té', box: 'furniture', crop: [315, 0, 315, 312], bounds: [39, 47, 19, 17] },
+        { id: 'trellis', label: 'Arco de rosas', box: 'furniture', crop: [630, 0, 315, 312], bounds: [39, 14, 22, 28] },
+        { id: 'watering', label: 'Regadera', box: 'furniture', crop: [945, 0, 315, 312], bounds: [70, 48, 8, 11] },
+        { id: 'fountain', label: 'Fuente', box: 'garden', crop: [0, 312, 315, 312], bounds: [77, 33, 16, 16] },
+        { id: 'wheelbarrow', label: 'Carretilla', box: 'garden', crop: [315, 312, 315, 312], bounds: [13, 55, 18, 16] },
+        { id: 'tools', label: 'Herramientas', box: 'garden', crop: [630, 312, 315, 312], bounds: [25, 62, 10, 10] },
+        { id: 'gloves', label: 'Guantes', box: 'garden', crop: [945, 312, 315, 312], bounds: [55, 70, 8.5, 8] },
+        { id: 'birdhouse', label: 'Casita de pájaros', box: 'picnic', crop: [0, 624, 315, 312], bounds: [10, 33, 9, 16] },
+        { id: 'butterfly', label: 'Mariposario', box: 'picnic', crop: [315, 624, 315, 312], bounds: [57, 36, 14, 19] },
+        { id: 'plant', label: 'Plantita', box: 'picnic', crop: [630, 624, 315, 312], bounds: [70, 36, 7.5, 12] },
+        { id: 'seeds', label: 'Semillas', box: 'picnic', crop: [945, 624, 315, 312], bounds: [28, 70, 8, 9] },
+        { id: 'blanket', label: 'Manta', box: 'butterflies', crop: [315, 936, 315, 311], bounds: [37, 65, 25, 15] },
+        { id: 'berries', label: 'Fresas', box: 'butterflies', crop: [630, 936, 315, 311], bounds: [44, 65, 11, 10] },
+        { id: 'chester', label: 'Chester', box: 'butterflies', crop: null, image: 'generated_images/chester.png', bounds: [62, 60, 12, 15] },
+        { id: 'flags', label: 'Banderines', box: 'butterflies', crop: [945, 936, 315, 311], bounds: [37.5, 8, 25, 10] }
       ]
     })
   ];
