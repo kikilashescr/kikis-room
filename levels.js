@@ -1169,30 +1169,30 @@ const KikiLevels = (() => {
         atmosphere: ['Ambiente', 15]
       },
       alternatives: {
-        ukulele: [48, 63],
-        poufs: [23, 66]
+        ukulele: [17, 63],
+        poufs: [22, 66]
       },
       pieces: [
         { id: 'rug', label: 'Alfombra', box: 'stage', crop: [663, 68, 185, 117], bounds: [26, 61, 35, 20] },
-        { id: 'stage', label: 'Tarima', box: 'stage', crop: [445, 64, 188, 122], bounds: [48, 49, 24, 15] },
-        { id: 'piano', label: 'Piano', box: 'stage', crop: [24, 22, 169, 203], bounds: [20, 44, 17, 22] },
-        { id: 'bench', label: 'Banqueta', box: 'stage', crop: [248, 55, 153, 149], bounds: [28, 53, 11, 11] },
-        { id: 'stand', label: 'Atril', box: 'instruments', crop: [52, 256, 112, 198], bounds: [54, 41, 8.5, 15.5], support: 'stage' },
-        { id: 'violin', label: 'Violín', box: 'instruments', crop: [264, 254, 119, 202], bounds: [61, 39, 8.5, 15], support: 'stage' },
+        { id: 'stage', label: 'Tarima', box: 'stage', crop: [445, 64, 188, 122], bounds: [42, 41, 22, 14] },
+        { id: 'piano', label: 'Piano', box: 'stage', crop: [24, 22, 169, 203], bounds: [19, 44, 17, 22] },
+        { id: 'bench', label: 'Banqueta', box: 'stage', crop: [248, 55, 153, 149], bounds: [27, 53, 11, 11] },
+        { id: 'stand', label: 'Atril', box: 'instruments', crop: [52, 256, 112, 198], bounds: [49, 34, 8, 14], support: 'stage' },
+        { id: 'violin', label: 'Violín', box: 'instruments', crop: [264, 254, 119, 202], bounds: [56, 33, 8, 14], support: 'stage' },
         { id: 'ukulele', label: 'Ukelele', box: 'instruments', crop: [456, 261, 171, 188], bounds: [18.5, 58.5, 8.8, 9.8] },
-        { id: 'musicbox', label: 'Caja musical', box: 'instruments', crop: [678, 287, 155, 147], bounds: [22, 44.8, 5.4, 5.2], support: 'piano' },
-        { id: 'sheetbook', label: 'Partituras', box: 'sheets', crop: [16, 520, 185, 135], bounds: [54, 42.6, 7.6, 5.6], support: 'stand' },
-        { id: 'metronome', label: 'Metrónomo', box: 'sheets', crop: [263, 497, 123, 174], bounds: [27.5, 41.2, 4.6, 6.4], support: 'piano' },
+        { id: 'musicbox', label: 'Caja musical', box: 'instruments', crop: [678, 287, 155, 147], bounds: [21, 44.8, 5.4, 5.2], support: 'piano' },
+        { id: 'sheetbook', label: 'Partituras', box: 'sheets', crop: [16, 520, 185, 135], bounds: [49, 35.6, 7.2, 5.2], support: 'stand' },
+        { id: 'metronome', label: 'Metrónomo', box: 'sheets', crop: [263, 497, 123, 174], bounds: [26.5, 41.2, 4.6, 6.4], support: 'piano' },
         { id: 'case', label: 'Estuche', box: 'sheets', crop: [449, 522, 182, 128], bounds: [11, 56, 12, 8.5] },
-        { id: 'scrolls', label: 'Rollos', box: 'sheets', crop: [670, 526, 174, 122], bounds: [32, 43.2, 5.8, 4.2], support: 'piano' },
-        { id: 'sofa', label: 'Sofá', box: 'seating', crop: [18, 728, 182, 169], bounds: [46, 56, 19, 17] },
+        { id: 'scrolls', label: 'Rollos', box: 'sheets', crop: [670, 526, 174, 122], bounds: [31, 43.2, 5.8, 4.2], support: 'piano' },
+        { id: 'sofa', label: 'Sofá', box: 'seating', crop: [18, 728, 182, 169], bounds: [54, 53, 19, 17] },
         { id: 'poufs', label: 'Pufs', box: 'seating', crop: [238, 749, 174, 129], bounds: [34, 65, 12, 9], support: 'rug' },
-        { id: 'pillow', label: 'Cojín', box: 'seating', crop: [457, 738, 167, 148], bounds: [51, 59.5, 7, 6.5], support: 'sofa' },
-        { id: 'sidetable', label: 'Mesita', box: 'seating', crop: [685, 734, 141, 159], bounds: [63, 60, 10, 11.5] },
-        { id: 'floorlamp', label: 'Lámpara', box: 'atmosphere', crop: [64, 942, 88, 194], bounds: [69, 36.5, 7.2, 16.5] },
-        { id: 'wallart', label: 'Cuadro', box: 'atmosphere', crop: [264, 948, 121, 181], bounds: [45, 22, 8.5, 13] },
-        { id: 'teacup', label: 'Taza de té', box: 'atmosphere', crop: [473, 982, 136, 117], bounds: [65.5, 58, 5.2, 4.6], support: 'sidetable' },
-        { id: 'mic', label: 'Micrófono', box: 'atmosphere', crop: [716, 958, 79, 163], bounds: [50.5, 44.8, 4.5, 9.5], support: 'stage' }
+        { id: 'pillow', label: 'Cojín', box: 'seating', crop: [457, 738, 167, 148], bounds: [59.5, 56.5, 6.8, 6.2], support: 'sofa' },
+        { id: 'sidetable', label: 'Mesita', box: 'seating', crop: [685, 734, 141, 159], bounds: [45, 61, 9.5, 10.5] },
+        { id: 'floorlamp', label: 'Lámpara', box: 'atmosphere', crop: [64, 942, 88, 194], bounds: [69, 38.5, 7, 16] },
+        { id: 'wallart', label: 'Cuadro', box: 'atmosphere', crop: [264, 948, 121, 181], bounds: [45, 21, 8.5, 13] },
+        { id: 'teacup', label: 'Taza de té', box: 'atmosphere', crop: [473, 982, 136, 117], bounds: [47.5, 59, 4.2, 3.8], support: 'sidetable' },
+        { id: 'mic', label: 'Micrófono', box: 'atmosphere', crop: [716, 958, 79, 163], bounds: [45.5, 38, 4.2, 8.8], support: 'stage' }
       ]
     })
   ];
