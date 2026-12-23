@@ -996,8 +996,8 @@ const KikiLevels = (() => {
       sheet: 'invernadero-piezas',
       size: [864, 1152],
       intro: 'Hay un brote dormido en el centro. ¿Lo cuidamos hasta que florezca?',
-      ending: '¡Floreció bajo la luna! Pronto llegarán nuevas habitaciones.',
-      nextLabel: 'Volver al inicio',
+      ending: '¡Floreció bajo la luna! ¿Pintamos el cielo en el estudio?',
+      nextLabel: 'Visitar el estudio',
       scene: {
         image: 'generated_images/invernadero.png',
         alt: 'Invernadero de cristal con enredaderas y baldosas cálidas bajo la luna',
@@ -1055,6 +1055,144 @@ const KikiLevels = (() => {
         { id: 'chimes', label: 'Campanillas', box: 'charm', crop: [285, 933, 77, 202], bounds: [34, 16, 5, 14] },
         { id: 'stool', label: 'Banquito', box: 'charm', crop: [457, 953, 167, 177], bounds: [56, 62, 10, 11] },
         { id: 'butterfly', label: 'Mariposa', box: 'charm', crop: [685, 964, 151, 154], bounds: [65.5, 46, 5, 5.5], support: 'bench_r' }
+      ]
+    }),
+    defineLevel({
+      id: 'estudio',
+      name: 'El Estudio de Pintura',
+      sheet: 'estudio-piezas',
+      size: [864, 1152],
+      intro: 'Hoy quiero pintar el cielo que vimos desde el ático. ¿Preparamos los colores?',
+      ending: '¡Ya se parece a nuestro cielo! Vamos a la sala de música.',
+      nextLabel: 'Visitar la sala de música',
+      scene: {
+        image: 'generated_images/estudio.png',
+        alt: 'Estudio luminoso de pintura con claraboya inclinada y perchero de madera',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'brushes'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en el estudio de pintura',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 75,
+          bottom: 24,
+          height: 26,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        canvases: ['Lienzos', 3],
+        paints: ['Pinturas', 7],
+        workshop: ['Taller', 11],
+        inspiration: ['Inspiración', 15]
+      },
+      alternatives: {
+        stepstool: [66, 61],
+        star: [26, 20]
+      },
+      pieces: [
+        { id: 'rug', label: 'Alfombra', box: 'furniture', crop: [662, 289, 187, 121], bounds: [26, 61, 35, 21] },
+        { id: 'easel', label: 'Caballete', box: 'furniture', crop: [54, 18, 116, 207], bounds: [36, 40, 13, 25] },
+        { id: 'table', label: 'Mesa', box: 'furniture', crop: [230, 50, 187, 168], bounds: [50, 51, 21, 19] },
+        { id: 'stool', label: 'Taburete', box: 'furniture', crop: [483, 35, 114, 181], bounds: [35, 62, 9, 14] },
+        { id: 'rack', label: 'Estante', box: 'furniture', crop: [697, 21, 118, 202], bounds: [46, 28, 12, 24] },
+        { id: 'canvas', label: 'Lienzo', box: 'canvases', crop: [22, 259, 171, 184], bounds: [35.5, 42, 13, 13.5], support: 'easel' },
+        { id: 'flowerart', label: 'Cuadro floral', box: 'canvases', crop: [254, 258, 140, 184], bounds: [27, 41, 7.5, 9.5] },
+        { id: 'sketchbook', label: 'Cuaderno', box: 'canvases', crop: [442, 282, 199, 140], bounds: [56, 49.8, 8.2, 5.8], support: 'table' },
+        { id: 'palette', label: 'Paleta', box: 'paints', crop: [22, 511, 172, 136], bounds: [52.5, 53.5, 6.8, 5.4], support: 'table' },
+        { id: 'brushes', label: 'Pinceles', box: 'paints', crop: [279, 483, 93, 191], bounds: [60.5, 44.5, 4.2, 8.5], support: 'table' },
+        { id: 'watercolor', label: 'Acuarelas', box: 'paints', crop: [447, 490, 186, 178], bounds: [57.5, 54.5, 6.8, 6.4], support: 'table' },
+        { id: 'tubes', label: 'Tubos', box: 'paints', crop: [668, 507, 180, 146], bounds: [54, 57, 5.8, 4.8], support: 'table' },
+        { id: 'apron', label: 'Delantal', box: 'workshop', crop: [37, 711, 144, 195], bounds: [67, 34, 8, 12] },
+        { id: 'lamp', label: 'Lámpara', box: 'workshop', crop: [253, 711, 142, 194], bounds: [63, 44.5, 6.8, 9.5], support: 'table' },
+        { id: 'pigments', label: 'Pigmentos', box: 'workshop', crop: [463, 752, 154, 142], bounds: [50.5, 34, 5.8, 5.4], support: 'rack' },
+        { id: 'rag', label: 'Trapo', box: 'workshop', crop: [667, 745, 175, 130], bounds: [56.5, 62, 6, 4.8], support: 'table' },
+        { id: 'vase', label: 'Flores secas', box: 'inspiration', crop: [39, 941, 134, 191], bounds: [35.5, 34, 6.8, 10] },
+        { id: 'postcards', label: 'Postales', box: 'inspiration', crop: [229, 987, 192, 103], bounds: [66, 23, 16, 8.8] },
+        { id: 'stepstool', label: 'Escabel', box: 'inspiration', crop: [462, 955, 156, 169], bounds: [21, 56, 10, 11] },
+        { id: 'star', label: 'Estrella', box: 'inspiration', crop: [673, 955, 165, 162], bounds: [45.5, 19, 6.2, 6.2] }
+      ]
+    }),
+    defineLevel({
+      id: 'musica',
+      name: 'La Sala de Música',
+      sheet: 'musica-piezas',
+      size: [864, 1152],
+      intro: '¡Mis amigas vienen a escuchar una melodía! ¿Acomodamos los instrumentos?',
+      ending: '¡Que comience la música! Pronto llegarán más habitaciones.',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'generated_images/musica.png',
+        alt: 'Sala de música acogedora con ventanal en arco y nicho de madera',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'notes'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en la sala de música',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 78,
+          bottom: 23,
+          height: 26,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: {
+        pieceId: 'sheetbook',
+        buttonLabel: 'Ver partituras',
+        message: 'La música cobra vida con el violín, el atril y el micrófono juntos sobre la tarima.'
+      },
+      boxes: {
+        stage: ['Escenario', 0],
+        instruments: ['Instrumentos', 3],
+        sheets: ['Partituras', 7],
+        seating: ['Asientos', 11],
+        atmosphere: ['Ambiente', 15]
+      },
+      alternatives: {
+        ukulele: [48, 63],
+        poufs: [23, 66]
+      },
+      pieces: [
+        { id: 'rug', label: 'Alfombra', box: 'stage', crop: [663, 68, 185, 117], bounds: [26, 61, 35, 20] },
+        { id: 'stage', label: 'Tarima', box: 'stage', crop: [445, 64, 188, 122], bounds: [48, 49, 24, 15] },
+        { id: 'piano', label: 'Piano', box: 'stage', crop: [24, 22, 169, 203], bounds: [20, 44, 17, 22] },
+        { id: 'bench', label: 'Banqueta', box: 'stage', crop: [248, 55, 153, 149], bounds: [28, 53, 11, 11] },
+        { id: 'stand', label: 'Atril', box: 'instruments', crop: [52, 256, 112, 198], bounds: [54, 41, 8.5, 15.5], support: 'stage' },
+        { id: 'violin', label: 'Violín', box: 'instruments', crop: [264, 254, 119, 202], bounds: [61, 39, 8.5, 15], support: 'stage' },
+        { id: 'ukulele', label: 'Ukelele', box: 'instruments', crop: [456, 261, 171, 188], bounds: [18.5, 58.5, 8.8, 9.8] },
+        { id: 'musicbox', label: 'Caja musical', box: 'instruments', crop: [678, 287, 155, 147], bounds: [22, 44.8, 5.4, 5.2], support: 'piano' },
+        { id: 'sheetbook', label: 'Partituras', box: 'sheets', crop: [16, 520, 185, 135], bounds: [54, 42.6, 7.6, 5.6], support: 'stand' },
+        { id: 'metronome', label: 'Metrónomo', box: 'sheets', crop: [263, 497, 123, 174], bounds: [27.5, 41.2, 4.6, 6.4], support: 'piano' },
+        { id: 'case', label: 'Estuche', box: 'sheets', crop: [449, 522, 182, 128], bounds: [11, 56, 12, 8.5] },
+        { id: 'scrolls', label: 'Rollos', box: 'sheets', crop: [670, 526, 174, 122], bounds: [32, 43.2, 5.8, 4.2], support: 'piano' },
+        { id: 'sofa', label: 'Sofá', box: 'seating', crop: [18, 728, 182, 169], bounds: [46, 56, 19, 17] },
+        { id: 'poufs', label: 'Pufs', box: 'seating', crop: [238, 749, 174, 129], bounds: [34, 65, 12, 9], support: 'rug' },
+        { id: 'pillow', label: 'Cojín', box: 'seating', crop: [457, 738, 167, 148], bounds: [51, 59.5, 7, 6.5], support: 'sofa' },
+        { id: 'sidetable', label: 'Mesita', box: 'seating', crop: [685, 734, 141, 159], bounds: [63, 60, 10, 11.5] },
+        { id: 'floorlamp', label: 'Lámpara', box: 'atmosphere', crop: [64, 942, 88, 194], bounds: [69, 36.5, 7.2, 16.5] },
+        { id: 'wallart', label: 'Cuadro', box: 'atmosphere', crop: [264, 948, 121, 181], bounds: [45, 22, 8.5, 13] },
+        { id: 'teacup', label: 'Taza de té', box: 'atmosphere', crop: [473, 982, 136, 117], bounds: [65.5, 58, 5.2, 4.6], support: 'sidetable' },
+        { id: 'mic', label: 'Micrófono', box: 'atmosphere', crop: [716, 958, 79, 163], bounds: [50.5, 44.8, 4.5, 9.5], support: 'stage' }
       ]
     })
   ];

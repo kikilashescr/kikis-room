@@ -82,6 +82,20 @@ const practice = (() => {
       ['Look! The moon flower ___ right now.', 'is blooming', 'bloomed', 'was blooming'],
       ['I ___ the plants when the stars came out.', 'was misting', 'am misting', 'will mist'],
       ['Tomorrow Kiki ___ new glass chimes.', 'will hang', 'hung', 'has hung']
+    ],
+    estudio: [
+      ['Kiki usually ___ in the attic studio.', 'paints', 'paint', 'painting'],
+      ['Yesterday she ___ a pastel night sky.', 'drew', 'draws', 'will draw'],
+      ['Look! The brushes ___ in the jar right now.', 'are soaking', 'soaked', 'were soaking'],
+      ['I ___ the canvas when the sun began to set.', 'was mixing', 'am mixing', 'will mix'],
+      ['Tomorrow we ___ our finished painting.', 'will frame', 'framed', 'have framed']
+    ],
+    musica: [
+      ['The music box always ___ softly.', 'plays', 'play', 'playing'],
+      ['Last night we ___ a lovely duet.', 'sang', 'sing', 'will sing'],
+      ['Look! Kiki ___ the piano right now.', 'is tuning', 'tuned', 'was tuning'],
+      ['We ___ the violin when our friends arrived.', 'were practicing', 'are practicing', 'will practice'],
+      ['Tomorrow the concert ___ at dusk.', 'will start', 'started', 'has started']
     ]
   };
 

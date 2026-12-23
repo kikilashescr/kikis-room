@@ -683,6 +683,20 @@ header p {
   text-shadow: 0 0 14px rgba(220, 175, 255, 0.95), 0 2px 8px rgba(38, 24, 58, 0.45);
 }
 
+.room.complete[data-celebration="brushes"]::after {
+  content: "🎨  ✦  ✧  ✦  🎨";
+  top: 16%;
+  color: #fff3cf;
+  text-shadow: 0 0 14px rgba(255, 190, 225, 0.95), 0 2px 8px rgba(38, 24, 58, 0.45);
+}
+
+.room.complete[data-celebration="notes"]::after {
+  content: "♪   ♫   ✧   ♪   ♫";
+  top: 16%;
+  color: #fff1b8;
+  text-shadow: 0 0 14px rgba(210, 175, 255, 0.95), 0 2px 8px rgba(38, 24, 58, 0.45);
+}
+
 /* ==========================================================================
    Drag Ghost
    ========================================================================== */
