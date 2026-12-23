@@ -1,0 +1,310 @@
+/* Platform, PWA safe-area, touch ergonomics & responsive iPadOS Safari layout.
+ * Loaded AFTER styles.css. */
+
+:root {
+  --app-vh: 100vh;
+  --room-max-w: min(100%, max(300px, calc((100vh - 280px) * 1.5)));
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-vh: 100dvh;
+    --room-max-w: min(100%, max(300px, calc((100dvh - 280px) * 1.5)));
+  }
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: var(--app-vh, 100dvh);
+}
+
+/* Touch hygiene: keep taps snappy and prevent iOS callout/highlight artifacts */
+button,
+a,
+label,
+input {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.room,
+.item {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.room img,
+.home .hero {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+/* Lock scroll and text selection while actively dragging a piece */
+body.is-dragging {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.is-dragging .game-shell,
+body.is-dragging .tray {
+  touch-action: none;
+}
+
+/* Safe-area support for iPadOS standalone PWA mode */
+.home {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  min-height: var(--app-vh, 100dvh);
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}
+
+.game-shell:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(1120px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: var(--app-vh, 100dvh);
+  margin-inline: auto;
+  padding:
+    max(12px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(14px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+}
+
+.game-shell > header,
+.game-shell > .tray,
+.game-shell > .game-controls {
+  width: 100%;
+  max-width: 1060px;
+}
+
+.game-shell header {
+  flex-shrink: 0;
+}
+
+/* Stage & 3:2 room sizing driven by dynamic visualViewport calculation */
+.game-shell .stage {
+  position: relative;
+  width: min(100%, var(--room-max-w, 920px));
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+
+.game-shell .stage .room,
+.game-shell .stage .room[data-scene] {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Minimum 44x44 CSS px touch targets for iPadOS ergonomics */
+.menu button,
+#rooms-list button,
+#reset-progress,
+#hide-secret,
+.game-shell header button,
+.completion-actions button,
+.completed-bar button,
+#book-clue,
+#solve-level,
+#quiz button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.box {
+  min-height: 48px;
+  min-width: 44px;
+}
+
+.item {
+  min-height: 64px;
+  min-width: 68px;
+}
+
+#settings label,
+#secret-practice label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#settings input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+#close-quiz {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+/* Completion overlay scrolls cleanly if stage is short (e.g. Split View) */
+.completion-overlay {
+  padding: 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.completion-card {
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Compact landscape viewports (e.g., iPad 1024x768 / 1180x820 with Safari chrome) */
+@media (max-height: 740px) and (orientation: landscape) {
+  .game-shell:not([hidden]) {
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .game-shell header {
+    margin-bottom: 6px;
+  }
+
+  .tray {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .items {
+    min-height: 64px;
+  }
+
+  #status {
+    margin: 4px auto;
+  }
+}
+
+html.is-compact-height .game-shell:not([hidden]) {
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+
+html.is-compact-height .game-shell header {
+  margin-bottom: 6px;
+}
+
+html.is-compact-height .tray {
+  margin-top: 8px;
+  gap: 8px;
+}
+
+html.is-compact-height #status {
+  margin: 4px auto;
+}
+
+/* iPad Portrait (768x1024, 820x1180, 1024x1366) */
+@media (min-width: 680px) and (orientation: portrait) {
+  .game-shell:not([hidden]) {
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .tray {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .items {
+    gap: 10px;
+  }
+}
+
+/* iPad Split View (~375px - 600px wide) and narrow screens */
+@media (max-width: 600px) {
+  .game-shell:not([hidden]) {
+    padding:
+      max(8px, env(safe-area-inset-top, 0px))
+      max(10px, env(safe-area-inset-right, 0px))
+      max(12px, env(safe-area-inset-bottom, 0px))
+      max(10px, env(safe-area-inset-left, 0px));
+  }
+
+  .game-shell header {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .game-shell header button {
+    padding: 8px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .header-title {
+    min-width: 0;
+  }
+
+  #room-title {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
+
+  .boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .tray:not([data-scene="atico"]) .box {
+    width: auto;
+    flex: 1 1 82px;
+    max-width: 120px;
+    min-height: 48px;
+  }
+
+  .item {
+    min-width: 72px;
+    min-height: 64px;
+  }
+
+  .completion-actions,
+  .completed-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Ensure [hidden] always hides elements regardless of flex/grid layout overrides */
+.home[hidden],
+.game-shell[hidden],
+.menu[hidden],
+.completion-overlay[hidden],
+.completed-bar[hidden],
+[hidden] {
+  display: none;
+}
