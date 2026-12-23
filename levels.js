@@ -854,8 +854,8 @@ const KikiLevels = (() => {
       sheet: 'lago-piezas',
       size: [864, 1152],
       intro: 'El agua está calma y brillante. ¿Alistamos la casita para ver las luciérnagas?',
-      ending: '¡Las luciérnagas salieron a saludarnos! Pronto habrá más habitaciones.',
-      nextLabel: 'Volver al inicio',
+      ending: '¡Las luciérnagas salieron a saludarnos! ¿Vamos a la panadería antes del amanecer?',
+      nextLabel: 'Visitar la panadería',
       scene: {
         image: 'generated_images/lago.png',
         alt: 'Casita acogedora de madera con muelle frente a un lago al atardecer',
@@ -921,6 +921,140 @@ const KikiLevels = (() => {
           missingSupportMessage: 'Necesito apoyar los binoculares cerca de la vista al lago. Primero colocá «Mecedora» de la caja Estructura.'
         },
         { id: 'fireflies', label: 'Luciérnagas', box: 'night', crop: [703, 948, 105, 180], bounds: [76, 46, 4.5, 9] }
+      ]
+    }),
+    defineLevel({
+      id: 'panaderia',
+      name: 'La Panadería de la Luna',
+      sheet: 'panaderia-piezas',
+      size: [864, 1152],
+      intro: '¡Huele a vainilla y manteca! ¿Preparamos los panes de luna?',
+      ending: '¡La primera hornada está lista! Ahora visitemos el invernadero.',
+      nextLabel: 'Visitar el invernadero',
+      scene: {
+        image: 'generated_images/panaderia.png',
+        alt: 'Panadería acogedora flotando entre nubes al amanecer',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'steam'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en la panadería de la luna',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 77,
+          bottom: 25,
+          height: 26,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        baking: ['Horno', 3],
+        ingredients: ['Ingredientes', 7],
+        pastries: ['Dulces', 11],
+        decor: ['Decoración', 15]
+      },
+      alternatives: {
+        bread: [16, 62],
+        menu: [40, 68]
+      },
+      pieces: [
+        { id: 'oven', label: 'Horno', box: 'furniture', crop: [22, 20, 174, 207], bounds: [63.5, 31, 17, 27] },
+        { id: 'shelf', label: 'Estante', box: 'furniture', crop: [694, 21, 124, 202], bounds: [45, 29, 11, 23] },
+        { id: 'table', label: 'Mesada', box: 'furniture', crop: [231, 50, 186, 168], bounds: [32, 54, 21, 19] },
+        { id: 'case', label: 'Vitrina', box: 'furniture', crop: [454, 29, 174, 194], bounds: [51, 56, 20, 22] },
+        { id: 'tray', label: 'Bandeja', box: 'baking', crop: [15, 301, 186, 115], bounds: [68.5, 47.5, 8, 5.2], support: 'oven' },
+        { id: 'peel', label: 'Pala', box: 'baking', crop: [234, 272, 181, 169], bounds: [58.5, 42, 7, 12], support: 'oven' },
+        { id: 'rolling', label: 'Rodillo', box: 'baking', crop: [452, 284, 176, 144], bounds: [35, 57, 7, 6], support: 'table' },
+        { id: 'bowl', label: 'Masa', box: 'baking', crop: [677, 294, 158, 132], bounds: [41, 52, 7, 7], support: 'table' },
+        { id: 'flour', label: 'Harina', box: 'ingredients', crop: [53, 498, 110, 174], bounds: [48, 34, 4, 6.4], support: 'shelf' },
+        { id: 'sugar', label: 'Azúcar', box: 'ingredients', crop: [271, 500, 106, 172], bounds: [51.5, 32.5, 3.8, 6.2], support: 'shelf' },
+        { id: 'eggs', label: 'Huevos', box: 'ingredients', crop: [467, 500, 146, 171], bounds: [37.5, 51, 6, 7], support: 'table' },
+        { id: 'honey', label: 'Miel', box: 'ingredients', crop: [696, 500, 120, 172], bounds: [60.2, 32.5, 4.4, 6.5] },
+        { id: 'croissant', label: 'Medialunas', box: 'pastries', crop: [18, 750, 180, 130], bounds: [54, 60, 7.5, 5.8], support: 'case' },
+        { id: 'brioche', label: 'Pan trenzado', box: 'pastries', crop: [243, 751, 163, 134], bounds: [60.5, 58, 7, 5.8], support: 'case' },
+        { id: 'cake', label: 'Tarta', box: 'pastries', crop: [453, 736, 173, 156], bounds: [53.5, 65, 7.2, 6.8], support: 'case' },
+        { id: 'cookies', label: 'Galletas', box: 'pastries', crop: [669, 757, 174, 118], bounds: [60.5, 63.5, 6.8, 5], support: 'case' },
+        { id: 'apron', label: 'Delantal', box: 'decor', crop: [37, 944, 143, 189], bounds: [17, 40, 7, 13] },
+        { id: 'menu', label: 'Pizarra', box: 'decor', crop: [253, 953, 142, 177], bounds: [22, 61, 10, 14] },
+        { id: 'sign', label: 'Cartel', box: 'decor', crop: [463, 957, 154, 163], bounds: [8, 30, 8, 9] },
+        { id: 'bread', label: 'Canasta', box: 'decor', crop: [678, 949, 162, 180], bounds: [28, 43.5, 8, 9.5] }
+      ]
+    }),
+    defineLevel({
+      id: 'invernadero',
+      name: 'El Invernadero de Cristal',
+      sheet: 'invernadero-piezas',
+      size: [864, 1152],
+      intro: 'Hay un brote dormido en el centro. ¿Lo cuidamos hasta que florezca?',
+      ending: '¡Floreció bajo la luna! Pronto llegarán nuevas habitaciones.',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'generated_images/invernadero.png',
+        alt: 'Invernadero de cristal con enredaderas y baldosas cálidas bajo la luna',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'petals'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en el invernadero de cristal',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 76,
+          bottom: 23,
+          height: 26,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        benches: ['Bancos', 0],
+        soil: ['Tierras', 3],
+        plants: ['Plantas', 7],
+        water: ['Agua y luz', 11],
+        charm: ['Encanto', 15]
+      },
+      alternatives: {
+        stool: [37, 67],
+        chimes: [62, 16]
+      },
+      pieces: [
+        { id: 'bench_l', label: 'Banco izq.', box: 'benches', crop: [17, 25, 183, 193], bounds: [17, 42, 22, 23] },
+        { id: 'bench_r', label: 'Banco der.', box: 'benches', crop: [229, 34, 187, 180], bounds: [59, 41, 22, 22] },
+        { id: 'pedestal', label: 'Pedestal', box: 'benches', crop: [473, 36, 134, 173], bounds: [43, 52, 13, 18] },
+        { id: 'cart', label: 'Carrito', box: 'benches', crop: [672, 21, 167, 201], bounds: [26, 61, 14, 17] },
+        { id: 'pot', label: 'Maceta', box: 'soil', crop: [31, 266, 153, 168], bounds: [44.5, 45, 10, 12], support: 'pedestal' },
+        { id: 'sack', label: 'Compost', box: 'soil', crop: [251, 257, 147, 180], bounds: [25.5, 61, 7.8, 9.5], support: 'cart' },
+        { id: 'trowel', label: 'Pala', box: 'soil', crop: [465, 265, 150, 167], bounds: [22, 46, 5.5, 6.5], support: 'bench_l' },
+        { id: 'seedlings', label: 'Germinador', box: 'soil', crop: [663, 286, 186, 131], bounds: [27, 43, 9, 6.8], support: 'bench_l' },
+        { id: 'sprout', label: 'Brote lunar', box: 'plants', crop: [42, 470, 133, 209], bounds: [45, 31, 9, 15.5], support: 'pot' },
+        { id: 'succulents', label: 'Suculentas', box: 'plants', crop: [233, 520, 178, 133], bounds: [19.5, 49, 8.5, 6.5], support: 'bench_l' },
+        { id: 'fern', label: 'Helecho', box: 'plants', crop: [441, 481, 195, 195], bounds: [61, 37, 11, 11], support: 'bench_r' },
+        { id: 'orchid', label: 'Orquídea', box: 'plants', crop: [675, 481, 160, 196], bounds: [69, 41, 9.5, 12], support: 'bench_r' },
+        { id: 'watering', label: 'Regadera', box: 'water', crop: [16, 722, 183, 172], bounds: [30.5, 59, 7.2, 7.2], support: 'cart' },
+        { id: 'mister', label: 'Pulverizador', box: 'water', crop: [269, 713, 106, 188], bounds: [30.5, 45.5, 4.4, 7.8], support: 'bench_l' },
+        { id: 'lantern', label: 'Lámpara solar', box: 'water', crop: [488, 707, 104, 201], bounds: [46.5, 15, 6.5, 13] },
+        { id: 'thermo', label: 'Termómetro', box: 'water', crop: [716, 712, 80, 195], bounds: [35.2, 26, 3.8, 10] },
+        { id: 'labels', label: 'Etiquetas', box: 'charm', crop: [42, 949, 138, 179], bounds: [26, 40, 5.5, 7], support: 'seedlings' },
+        { id: 'chimes', label: 'Campanillas', box: 'charm', crop: [285, 933, 77, 202], bounds: [34, 16, 5, 14] },
+        { id: 'stool', label: 'Banquito', box: 'charm', crop: [457, 953, 167, 177], bounds: [56, 62, 10, 11] },
+        { id: 'butterfly', label: 'Mariposa', box: 'charm', crop: [685, 964, 151, 154], bounds: [65.5, 46, 5, 5.5], support: 'bench_r' }
       ]
     })
   ];

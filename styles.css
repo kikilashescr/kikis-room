@@ -668,6 +668,21 @@ header p {
   text-shadow: 0 0 14px rgba(126, 228, 255, 0.9), 0 2px 8px rgba(16, 36, 56, 0.45);
 }
 
+.room.complete[data-celebration="steam"]::after {
+  content: "✧  🥐  ✦  🥐  ✧";
+  top: 22%;
+  left: 68%;
+  color: #fff2cf;
+  text-shadow: 0 0 14px rgba(255, 200, 130, 0.9), 0 2px 8px rgba(56, 28, 16, 0.45);
+}
+
+.room.complete[data-celebration="petals"]::after {
+  content: "🌸   ✧   ✨   ✧   🌸";
+  top: 20%;
+  color: #ffe8f6;
+  text-shadow: 0 0 14px rgba(220, 175, 255, 0.95), 0 2px 8px rgba(38, 24, 58, 0.45);
+}
+
 /* ==========================================================================
    Drag Ghost
    ========================================================================== */

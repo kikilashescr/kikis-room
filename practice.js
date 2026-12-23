@@ -68,6 +68,20 @@ const practice = (() => {
       ['Look! The lilies ___ on the lake right now.', 'are floating', 'floated', 'were floating'],
       ['Kiki ___ the lanterns when the stars appeared.', 'was lighting', 'is lighting', 'will light'],
       ['Tomorrow my friend ___ the wooden dock.', 'will visit', 'visited', 'has visited']
+    ],
+    panaderia: [
+      ['The baker usually ___ warm bread at dawn.', 'bakes', 'bake', 'baking'],
+      ['Yesterday we ___ sweet croissants.', 'made', 'make', 'will make'],
+      ['Look! The dough ___ right now.', 'is rising', 'rose', 'was rising'],
+      ['Kiki ___ the cake when the bell rang.', 'was frosting', 'is frosting', 'will frost'],
+      ['Tomorrow I ___ a jar of honey.', 'will buy', 'bought', 'have bought']
+    ],
+    invernadero: [
+      ['The greenhouse always ___ warm at night.', 'stays', 'stay', 'staying'],
+      ['Last night we ___ the little sprout.', 'watered', 'waters', 'will water'],
+      ['Look! The moon flower ___ right now.', 'is blooming', 'bloomed', 'was blooming'],
+      ['I ___ the plants when the stars came out.', 'was misting', 'am misting', 'will mist'],
+      ['Tomorrow Kiki ___ new glass chimes.', 'will hang', 'hung', 'has hung']
     ]
   };
 
