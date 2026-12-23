@@ -54,6 +54,20 @@ const practice = (() => {
       ['Look! The stars ___ right now.', 'are shining', 'were shining', 'shone'],
       ['We ___ the shelves when the light went out.', 'were cleaning', 'are cleaning', 'will clean'],
       ['Tomorrow I ___ the glass jar.', 'will open', 'opened', 'have opened']
+    ],
+    biblioteca: [
+      ['Kiki usually ___ in the cloud library.', 'reads', 'read', 'reading'],
+      ['Yesterday she ___ an old star map.', 'found', 'finds', 'will find'],
+      ['Look! The cream cat ___ on the rug right now.', 'is sleeping', 'slept', 'was sleeping'],
+      ['I ___ cocoa when the wind started to blow.', 'was drinking', 'am drinking', 'will drink'],
+      ['Tomorrow we ___ a new story together.', 'will read', 'read', 'have read']
+    ],
+    lago: [
+      ['The fireflies always ___ near the water.', 'glow', 'glows', 'glowing'],
+      ['Last night we ___ tea by the fireplace.', 'drank', 'drink', 'will drink'],
+      ['Look! The lilies ___ on the lake right now.', 'are floating', 'floated', 'were floating'],
+      ['Kiki ___ the lanterns when the stars appeared.', 'was lighting', 'is lighting', 'will light'],
+      ['Tomorrow my friend ___ the wooden dock.', 'will visit', 'visited', 'has visited']
     ]
   };
 

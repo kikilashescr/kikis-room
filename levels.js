@@ -720,8 +720,8 @@ const KikiLevels = (() => {
       sheet: 'jardin-piezas',
       size: [1261, 1247],
       intro: 'El jardín necesita un poco de cariño. ¿Lo preparamos para las mariposas?',
-      ending: '¡El jardín está lleno de vida! Chester encontró su rincón favorito.',
-      nextLabel: 'Volver al inicio',
+      ending: '¡El jardín está lleno de vida! ¿Subimos a la biblioteca de las nubes?',
+      nextLabel: 'Visitar la biblioteca',
       scene: {
         image: 'generated_images/jardin-mariposas.png',
         alt: 'Jardín luminoso preparado para las mariposas',
@@ -775,6 +775,152 @@ const KikiLevels = (() => {
         { id: 'berries', label: 'Fresas', box: 'butterflies', crop: [630, 936, 315, 311], bounds: [44, 65, 11, 10] },
         { id: 'chester', label: 'Chester', box: 'butterflies', crop: null, image: 'generated_images/chester.png', bounds: [62, 60, 12, 15] },
         { id: 'flags', label: 'Banderines', box: 'butterflies', crop: [945, 936, 315, 311], bounds: [37.5, 8, 25, 10] }
+      ]
+    }),
+    defineLevel({
+      id: 'biblioteca',
+      name: 'La Biblioteca de las Nubes',
+      sheet: 'biblioteca-piezas',
+      size: [864, 1152],
+      intro: '¡Las nubes trajeron libros nuevos! ¿Ordenamos nuestro rincón de lectura?',
+      ending: '¡Qué rincón más tranquilo! Ya veo el lago a lo lejos.',
+      nextLabel: 'Visitar el lago',
+      scene: {
+        image: 'generated_images/biblioteca.png',
+        alt: 'Biblioteca acogedora flotando entre nubes al atardecer',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'pages'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en la biblioteca de las nubes',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 73,
+          bottom: 24,
+          height: 26,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: {
+        pieceId: 'mapbook',
+        buttonLabel: 'Consultar el mapa',
+        message: 'Las historias doradas van en la estantería y el marcador cuida la página del mapa.'
+      },
+      boxes: {
+        furniture: ['Muebles', 0],
+        books: ['Libros', 3],
+        reading: ['Lectura', 7],
+        warmth: ['Calidez', 11],
+        magic: ['Magia', 15]
+      },
+      alternatives: {
+        cat: [28, 66, 'rug'],
+        vine: [68, 27]
+      },
+      pieces: [
+        { id: 'rug', label: 'Alfombra', box: 'furniture', crop: [14, 760, 189, 111], bounds: [26, 65, 36, 20] },
+        { id: 'shelf', label: 'Estantería', box: 'furniture', crop: [23, 29, 153, 223], bounds: [48, 20, 17, 30] },
+        { id: 'chair', label: 'Sillón nube', box: 'furniture', crop: [230, 58, 188, 185], bounds: [20, 46, 22, 24] },
+        { id: 'table', label: 'Mesita', box: 'furniture', crop: [466, 73, 148, 160], bounds: [44, 57, 15, 17] },
+        { id: 'ladder', label: 'Escalera', box: 'warmth', crop: [683, 41, 137, 209], bounds: [60, 32, 11, 22] },
+        { id: 'stack', label: 'Cuentos', box: 'books', crop: [19, 299, 176, 161], bounds: [53, 35, 7, 8], support: 'shelf' },
+        { id: 'encyclopedia', label: 'Enciclopedia', box: 'books', crop: [238, 303, 172, 158], bounds: [53, 28, 7, 7], support: 'shelf' },
+        { id: 'mapbook', label: 'Libro de mapas', box: 'books', crop: [443, 310, 195, 141], bounds: [45, 55, 10, 7], support: 'table' },
+        { id: 'diary', label: 'Diario', box: 'books', crop: [673, 304, 165, 154], bounds: [18, 66, 9, 9] },
+        { id: 'lamp', label: 'Lámpara luna', box: 'reading', crop: [45, 512, 131, 172], bounds: [46, 46, 7, 11], support: 'table' },
+        { id: 'pillow', label: 'Almohada', box: 'reading', crop: [245, 519, 153, 158], bounds: [24, 52, 8, 9], support: 'chair' },
+        { id: 'blanket', label: 'Manta celeste', box: 'reading', crop: [443, 521, 196, 154], bounds: [27, 56, 11, 8], support: 'chair' },
+        { id: 'bookmark', label: 'Marcador', box: 'reading', crop: [675, 521, 155, 150], bounds: [50, 58, 4.5, 4.5], support: 'mapbook' },
+        { id: 'teapot', label: 'Tetera', box: 'warmth', crop: [234, 737, 182, 155], bounds: [53, 52, 9, 8], support: 'table' },
+        { id: 'cat', label: 'Gato dormido', box: 'warmth', crop: [447, 753, 194, 127], bounds: [38, 72, 13, 10], support: 'rug' },
+        { id: 'lantern', label: 'Farolito', box: 'warmth', crop: [712, 720, 88, 176], bounds: [64, 42, 6, 12], support: 'ladder' },
+        { id: 'footstool', label: 'Banquito', box: 'magic', crop: [459, 968, 163, 142], bounds: [29, 64, 11, 10], support: 'chair' },
+        { id: 'mobile', label: 'Móvil', box: 'magic', crop: [37, 928, 147, 193], bounds: [43, 10, 11, 17] },
+        { id: 'vine', label: 'Planta colgante', box: 'magic', crop: [256, 928, 140, 205], bounds: [8, 30, 12, 19] },
+        { id: 'cocoa', label: 'Chocolate', box: 'magic', crop: [694, 945, 133, 167], bounds: [42, 60, 5, 6], support: 'table' }
+      ]
+    }),
+    defineLevel({
+      id: 'lago',
+      name: 'La Casita junto al Lago',
+      sheet: 'lago-piezas',
+      size: [864, 1152],
+      intro: 'El agua está calma y brillante. ¿Alistamos la casita para ver las luciérnagas?',
+      ending: '¡Las luciérnagas salieron a saludarnos! Pronto habrá más habitaciones.',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'generated_images/lago.png',
+        alt: 'Casita acogedora de madera con muelle frente a un lago al atardecer',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'ripples'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki junto al lago',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 57,
+          bottom: 18,
+          height: 25,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        structure: ['Estructura', 0],
+        fireplace: ['Chimenea', 3],
+        dock: ['Muelle', 7],
+        nature: ['Naturaleza', 11],
+        night: ['Noche', 15]
+      },
+      alternatives: {
+        boots: [28, 72],
+        lavender: [55, 42]
+      },
+      pieces: [
+        { id: 'rug', label: 'Alfombra', box: 'structure', crop: [230, 72, 188, 122], bounds: [26, 61, 34, 21] },
+        { id: 'sofa', label: 'Sofá de mimbre', box: 'structure', crop: [13, 51, 192, 169], bounds: [14, 46, 22, 20] },
+        { id: 'table', label: 'Mesa baja', box: 'structure', crop: [444, 67, 192, 143], bounds: [32, 57, 17, 14] },
+        { id: 'rocker', label: 'Mecedora', box: 'structure', crop: [676, 32, 158, 192], bounds: [61, 37, 14, 19] },
+        { id: 'firewood', label: 'Leña', box: 'fireplace', crop: [24, 259, 169, 184], bounds: [41, 46, 9, 11] },
+        { id: 'kettle', label: 'Pava de cobre', box: 'fireplace', crop: [238, 264, 164, 180], bounds: [36, 26, 7, 8] },
+        { id: 'mugs', label: 'Tazas', box: 'fireplace', crop: [449, 298, 181, 134], bounds: [38, 55, 8, 7], support: 'table' },
+        { id: 'candles', label: 'Velas', box: 'fireplace', crop: [694, 277, 118, 157], bounds: [42.5, 25.5, 5, 8] },
+        { id: 'lanterns', label: 'Faroles', box: 'dock', crop: [27, 483, 164, 194], bounds: [71, 43, 8, 11] },
+        { id: 'tacklebox', label: 'Caja de pesca', box: 'dock', crop: [236, 508, 177, 158], bounds: [52, 46, 10, 9] },
+        { id: 'boots', label: 'Botas', box: 'dock', crop: [459, 487, 159, 188], bounds: [51, 55, 8, 10] },
+        { id: 'cushion', label: 'Cojín bordado', box: 'dock', crop: [671, 502, 169, 164], bounds: [64, 43, 7, 8], support: 'rocker' },
+        { id: 'lavender', label: 'Lavanda', box: 'nature', crop: [36, 712, 144, 196], bounds: [9, 43, 8, 13] },
+        { id: 'lily', label: 'Nenúfar', box: 'nature', crop: [229, 743, 191, 145], bounds: [81, 61, 10, 9] },
+        { id: 'umbrella', label: 'Sombrilla', box: 'nature', crop: [446, 717, 187, 187], bounds: [65, 29, 17, 19] },
+        { id: 'basket', label: 'Flores', box: 'nature', crop: [655, 716, 195, 190], bounds: [31, 52, 8, 9], support: 'table' },
+        { id: 'garland', label: 'Guirnalda', box: 'night', crop: [10, 974, 196, 124], bounds: [11, 19, 21, 10] },
+        { id: 'blanket', label: 'Manta', box: 'night', crop: [233, 970, 189, 143], bounds: [19, 53, 10, 8], support: 'sofa' },
+        {
+          id: 'binoculars',
+          label: 'Binoculares',
+          box: 'night',
+          crop: [450, 965, 181, 154],
+          bounds: [68, 51, 7, 6],
+          support: 'rocker',
+          missingSupportMessage: 'Necesito apoyar los binoculares cerca de la vista al lago. Primero colocá «Mecedora» de la caja Estructura.'
+        },
+        { id: 'fireflies', label: 'Luciérnagas', box: 'night', crop: [703, 948, 105, 180], bounds: [76, 46, 4.5, 9] }
       ]
     })
   ];
