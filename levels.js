@@ -822,30 +822,30 @@ const KikiLevels = (() => {
         magic: ['Magia', 15]
       },
       alternatives: {
-        cat: [28, 66, 'rug'],
-        vine: [68, 27]
+        chester: [62, 60],
+        vine: [79, 28]
       },
       pieces: [
         { id: 'rug', label: 'Alfombra', box: 'furniture', crop: [14, 760, 189, 111], bounds: [26, 65, 36, 20] },
         { id: 'shelf', label: 'Estantería', box: 'furniture', crop: [23, 29, 153, 223], bounds: [48, 20, 17, 30] },
-        { id: 'chair', label: 'Sillón nube', box: 'furniture', crop: [230, 58, 188, 185], bounds: [20, 46, 22, 24] },
-        { id: 'table', label: 'Mesita', box: 'furniture', crop: [466, 73, 148, 160], bounds: [44, 57, 15, 17] },
-        { id: 'ladder', label: 'Escalera', box: 'warmth', crop: [683, 41, 137, 209], bounds: [60, 32, 11, 22] },
-        { id: 'stack', label: 'Cuentos', box: 'books', crop: [19, 299, 176, 161], bounds: [53, 35, 7, 8], support: 'shelf' },
-        { id: 'encyclopedia', label: 'Enciclopedia', box: 'books', crop: [238, 303, 172, 158], bounds: [53, 28, 7, 7], support: 'shelf' },
-        { id: 'mapbook', label: 'Libro de mapas', box: 'books', crop: [443, 310, 195, 141], bounds: [45, 55, 10, 7], support: 'table' },
-        { id: 'diary', label: 'Diario', box: 'books', crop: [673, 304, 165, 154], bounds: [18, 66, 9, 9] },
-        { id: 'lamp', label: 'Lámpara luna', box: 'reading', crop: [45, 512, 131, 172], bounds: [46, 46, 7, 11], support: 'table' },
-        { id: 'pillow', label: 'Almohada', box: 'reading', crop: [245, 519, 153, 158], bounds: [24, 52, 8, 9], support: 'chair' },
-        { id: 'blanket', label: 'Manta celeste', box: 'reading', crop: [443, 521, 196, 154], bounds: [27, 56, 11, 8], support: 'chair' },
-        { id: 'bookmark', label: 'Marcador', box: 'reading', crop: [675, 521, 155, 150], bounds: [50, 58, 4.5, 4.5], support: 'mapbook' },
-        { id: 'teapot', label: 'Tetera', box: 'warmth', crop: [234, 737, 182, 155], bounds: [53, 52, 9, 8], support: 'table' },
-        { id: 'cat', label: 'Gato dormido', box: 'warmth', crop: [447, 753, 194, 127], bounds: [38, 72, 13, 10], support: 'rug' },
-        { id: 'lantern', label: 'Farolito', box: 'warmth', crop: [712, 720, 88, 176], bounds: [64, 42, 6, 12], support: 'ladder' },
-        { id: 'footstool', label: 'Banquito', box: 'magic', crop: [459, 968, 163, 142], bounds: [29, 64, 11, 10], support: 'chair' },
-        { id: 'mobile', label: 'Móvil', box: 'magic', crop: [37, 928, 147, 193], bounds: [43, 10, 11, 17] },
+        { id: 'chair', label: 'Sillón nube', box: 'furniture', crop: [230, 58, 188, 185], bounds: [20, 47, 21, 22] },
+        { id: 'table', label: 'Mesita', box: 'furniture', crop: [466, 73, 148, 160], bounds: [42, 53, 18, 19] },
+        { id: 'ladder', label: 'Escalera', box: 'warmth', crop: [683, 41, 137, 209], bounds: [62, 33, 11, 21] },
+        { id: 'stack', label: 'Cuentos', box: 'books', crop: [19, 299, 176, 161], bounds: [55.5, 36.2, 6.5, 5.8], support: 'shelf' },
+        { id: 'encyclopedia', label: 'Enciclopedia', box: 'books', crop: [238, 303, 172, 158], bounds: [56.2, 29.5, 5.6, 5.2], support: 'shelf' },
+        { id: 'mapbook', label: 'Libro de mapas', box: 'books', crop: [443, 310, 195, 141], bounds: [44.5, 55, 9.5, 6.5], support: 'table' },
+        { id: 'diary', label: 'Diario', box: 'books', crop: [673, 304, 165, 154], bounds: [21, 44.5, 6.8, 6.2] },
+        { id: 'lamp', label: 'Lámpara luna', box: 'reading', crop: [45, 512, 131, 172], bounds: [32.5, 34.5, 7.5, 11] },
+        { id: 'pillow', label: 'Almohada', box: 'reading', crop: [245, 519, 153, 158], bounds: [23.5, 52.5, 7.5, 8.5], support: 'chair' },
+        { id: 'blanket', label: 'Manta celeste', box: 'reading', crop: [443, 521, 196, 154], bounds: [26.5, 56, 10.5, 7.5], support: 'chair' },
+        { id: 'bookmark', label: 'Marcador', box: 'reading', crop: [675, 521, 155, 150], bounds: [49.5, 58, 4, 4], support: 'mapbook' },
+        { id: 'teapot', label: 'Tetera', box: 'warmth', crop: [234, 737, 182, 155], bounds: [50.5, 51, 7.2, 6.2], support: 'table' },
+        { id: 'chester', label: 'Chester', box: 'warmth', crop: null, image: 'generated_images/chester.png', bounds: [35, 69, 11, 13.5], support: 'rug' },
+        { id: 'lantern', label: 'Farolito', box: 'warmth', crop: [712, 720, 88, 176], bounds: [65.5, 44.5, 5.5, 11], support: 'ladder' },
+        { id: 'footstool', label: 'Banquito', box: 'magic', crop: [459, 968, 163, 142], bounds: [28, 62.5, 10, 9], support: 'chair' },
+        { id: 'mobile', label: 'Móvil', box: 'magic', crop: [37, 928, 147, 193], bounds: [43, 8, 11, 16] },
         { id: 'vine', label: 'Planta colgante', box: 'magic', crop: [256, 928, 140, 205], bounds: [8, 30, 12, 19] },
-        { id: 'cocoa', label: 'Chocolate', box: 'magic', crop: [694, 945, 133, 167], bounds: [42, 60, 5, 6], support: 'table' }
+        { id: 'cocoa', label: 'Chocolate', box: 'magic', crop: [694, 945, 133, 167], bounds: [45.5, 59, 4.3, 4.8], support: 'table' }
       ]
     }),
     defineLevel({

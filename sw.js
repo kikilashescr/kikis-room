@@ -1,4 +1,4 @@
-const version = 'kiki-room-v26';
+const version = 'kiki-room-v27';
 const assets = [
   './',
   'index.html',
@@ -6,8 +6,8 @@ const assets = [
   'styles.css?v=26',
   'platform.css?v=26',
   'platform.js?v=26',
-  'practice.js?v=26',
-  'levels.js?v=26',
+  'practice.js?v=27',
+  'levels.js?v=27',
   'app.js?v=26',
   'generated_images/atico.png',
   'generated_images/piezas.png',

@@ -58,7 +58,7 @@ const practice = (() => {
     biblioteca: [
       ['Kiki usually ___ in the cloud library.', 'reads', 'read', 'reading'],
       ['Yesterday she ___ an old star map.', 'found', 'finds', 'will find'],
-      ['Look! The cream cat ___ on the rug right now.', 'is sleeping', 'slept', 'was sleeping'],
+      ['Look! Chester ___ on the rug right now.', 'is resting', 'rested', 'was resting'],
       ['I ___ cocoa when the wind started to blow.', 'was drinking', 'am drinking', 'will drink'],
       ['Tomorrow we ___ a new story together.', 'will read', 'read', 'have read']
     ],
