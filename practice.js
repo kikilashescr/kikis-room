@@ -96,6 +96,13 @@ const practice = (() => {
       ['Look! Kiki ___ the piano right now.', 'is tuning', 'tuned', 'was tuning'],
       ['We ___ the violin when our friends arrived.', 'were practicing', 'are practicing', 'will practice'],
       ['Tomorrow the concert ___ at dusk.', 'will start', 'started', 'has started']
+    ],
+    costura: [
+      ['Kiki usually ___ ribbons by color.', 'sorts', 'sort', 'sorting'],
+      ['Yesterday she ___ a starry cape.', 'sewed', 'sews', 'will sew'],
+      ['Look! The golden thread ___ right now.', 'is shining', 'shone', 'was shining'],
+      ['We ___ the fabric when Chester walked in.', 'were cutting', 'are cutting', 'will cut'],
+      ['Tomorrow I ___ a pink bow to the cape.', 'will add', 'added', 'have added']
     ]
   };
 

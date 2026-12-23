@@ -736,13 +736,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en el jardín',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 78,
-          bottom: 27,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-1.png',
+          bgPosition: '0% 0%',
+          bgSize: '200% 200%',
+          left: 76,
+          bottom: 25,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         }
       ],
@@ -799,13 +799,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en la biblioteca de las nubes',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 73,
-          bottom: 24,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-1.png',
+          bgPosition: '100% 0%',
+          bgSize: '200% 200%',
+          left: 71,
+          bottom: 23,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         }
       ],
@@ -870,13 +870,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki junto al lago',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 57,
-          bottom: 18,
-          height: 25,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-1.png',
+          bgPosition: '0% 100%',
+          bgSize: '200% 200%',
+          left: 55,
+          bottom: 17,
+          height: 27,
+          aspectRatio: '1 / 1',
           flipX: true
         },
         {
@@ -957,13 +957,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en la panadería de la luna',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 77,
-          bottom: 25,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-1.png',
+          bgPosition: '100% 100%',
+          bgSize: '200% 200%',
+          left: 75,
+          bottom: 23,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         },
         {
@@ -1036,13 +1036,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en el invernadero de cristal',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 76,
-          bottom: 23,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-2.png',
+          bgPosition: '0% 0%',
+          bgSize: '200% 200%',
+          left: 74,
+          bottom: 21,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         },
         {
@@ -1115,13 +1115,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en el estudio de pintura',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 75,
-          bottom: 24,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-2.png',
+          bgPosition: '100% 0%',
+          bgSize: '200% 200%',
+          left: 73,
+          bottom: 22,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         },
         {
@@ -1178,8 +1178,8 @@ const KikiLevels = (() => {
       sheet: 'musica-piezas',
       size: [864, 1152],
       intro: '¡Mis amigas vienen a escuchar una melodía! ¿Acomodamos los instrumentos?',
-      ending: '¡Que comience la música! Pronto llegarán más habitaciones.',
-      nextLabel: 'Volver al inicio',
+      ending: '¡Que comience la música! ¿Preparamos la capa de estrellas en costura?',
+      nextLabel: 'Visitar el taller de costura',
       scene: {
         image: 'generated_images/musica.png',
         alt: 'Sala de música acogedora con ventanal en arco y nicho de madera',
@@ -1194,13 +1194,13 @@ const KikiLevels = (() => {
         {
           id: 'kiki',
           alt: 'Kiki en la sala de música',
-          image: 'generated_images/kiki-locales.png',
-          bgPosition: 'left center',
-          bgSize: '200% 100%',
-          left: 78,
-          bottom: 23,
-          height: 26,
-          aspectRatio: '724 / 1086',
+          image: 'generated_images/kiki-outfits-2.png',
+          bgPosition: '0% 100%',
+          bgSize: '200% 200%',
+          left: 75,
+          bottom: 21,
+          height: 28,
+          aspectRatio: '1 / 1',
           flipX: true
         },
         {
@@ -1253,6 +1253,85 @@ const KikiLevels = (() => {
         { id: 'wallart', label: 'Cuadro', box: 'atmosphere', crop: [264, 948, 121, 181], bounds: [45, 21, 8.5, 13] },
         { id: 'teacup', label: 'Taza de té', box: 'atmosphere', crop: [473, 982, 136, 117], bounds: [47.5, 59, 4.2, 3.8], support: 'sidetable' },
         { id: 'mic', label: 'Micrófono', box: 'atmosphere', crop: [716, 958, 79, 163], bounds: [45.5, 38, 4.2, 8.8], support: 'stage' }
+      ]
+    }),
+    defineLevel({
+      id: 'costura',
+      name: 'El Taller de Costura',
+      sheet: 'costura-piezas',
+      size: [864, 1152],
+      intro: 'Quiero coser una capa de estrellas para el festival. ¿Ordenamos la mesa?',
+      ending: '¡Quedó mágica para la noche del festival! Pronto habrá más paradas.',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'generated_images/costura.png',
+        alt: 'Taller de costura acogedor con tablero de madera y ventanal luminoso',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'ribbons'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en el taller de costura',
+          image: 'generated_images/kiki-outfits-2.png',
+          bgPosition: '100% 100%',
+          bgSize: '200% 200%',
+          left: 72,
+          bottom: 21,
+          height: 28,
+          aspectRatio: '1 / 1',
+          flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester en el taller de costura',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 51,
+          bottom: 16,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: false
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        fabrics: ['Tela', 3],
+        threads: ['Hilos', 7],
+        tools: ['Herramientas', 11],
+        details: ['Detalles', 15]
+      },
+      alternatives: {
+        yarn: [58, 60],
+        chair: [39, 63]
+      },
+      pieces: [
+        { id: 'table', label: 'Mesa', box: 'furniture', crop: [15, 39, 186, 168], bounds: [28, 52, 24, 21] },
+        { id: 'mannequin', label: 'Maniquí', box: 'furniture', crop: [291, 13, 67, 205], bounds: [19, 39, 9.5, 24] },
+        { id: 'machine', label: 'Máquina', box: 'furniture', crop: [458, 29, 165, 180], bounds: [32, 43, 12, 13], support: 'table' },
+        { id: 'chair', label: 'Silla', box: 'furniture', crop: [692, 17, 128, 201], bounds: [47.5, 53, 12, 18] },
+        { id: 'bolts', label: 'Telas', box: 'fabrics', crop: [25, 266, 168, 164], bounds: [56, 46, 12, 11] },
+        { id: 'cape', label: 'Capa', box: 'fabrics', crop: [234, 263, 180, 169], bounds: [16.5, 41, 14, 14], support: 'mannequin' },
+        { id: 'patterns', label: 'Moldes', box: 'fabrics', crop: [452, 266, 178, 164], bounds: [38, 53, 8, 7], support: 'table' },
+        { id: 'pincushion', label: 'Alfiletero', box: 'fabrics', crop: [671, 270, 162, 153], bounds: [43, 50.5, 4.6, 4.4], support: 'table' },
+        { id: 'rack', label: 'Soporte', box: 'threads', crop: [40, 485, 139, 190], bounds: [64.5, 31, 10, 13.5] },
+        { id: 'thread_pk', label: 'Hilo rosa', box: 'threads', crop: [267, 494, 114, 165], bounds: [65.5, 33.5, 3.6, 5.2], support: 'rack' },
+        { id: 'thread_gd', label: 'Hilo dorado', box: 'threads', crop: [483, 494, 114, 165], bounds: [68.5, 35.2, 3.6, 5.2], support: 'rack' },
+        { id: 'thread_bl', label: 'Hilo azul', box: 'threads', crop: [698, 494, 114, 165], bounds: [71.5, 37, 3.6, 5.2], support: 'rack' },
+        { id: 'shears', label: 'Tijeras', box: 'tools', crop: [24, 717, 168, 183], bounds: [33, 56, 6, 6.2], support: 'table' },
+        { id: 'tape', label: 'Cinta métrica', box: 'tools', crop: [249, 734, 152, 155], bounds: [40, 56.5, 5.8, 5.6], support: 'table' },
+        { id: 'buttons', label: 'Botones', box: 'tools', crop: [458, 714, 165, 185], bounds: [33, 62.5, 7, 7.5], support: 'table' },
+        { id: 'chalk', label: 'Tizas', box: 'tools', crop: [675, 736, 161, 140], bounds: [41, 61, 5.5, 4.8], support: 'table' },
+        { id: 'bow', label: 'Lazo', box: 'details', crop: [34, 954, 153, 168], bounds: [21.5, 42.5, 4.6, 5], support: 'cape' },
+        { id: 'star', label: 'Estrella', box: 'details', crop: [246, 960, 156, 154], bounds: [21.5, 47.5, 4.5, 4.5], support: 'cape' },
+        { id: 'yarn', label: 'Lanas', box: 'details', crop: [454, 964, 171, 153], bounds: [16, 62, 12, 10.5] },
+        { id: 'mirror', label: 'Espejo', box: 'details', crop: [696, 936, 118, 202], bounds: [67, 45, 11, 19] }
       ]
     })
   ];
