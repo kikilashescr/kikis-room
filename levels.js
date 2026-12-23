@@ -878,6 +878,18 @@ const KikiLevels = (() => {
           height: 25,
           aspectRatio: '724 / 1086',
           flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester junto al lago',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 41,
+          bottom: 15,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: false
         }
       ],
       clue: null,
@@ -898,9 +910,9 @@ const KikiLevels = (() => {
         { id: 'table', label: 'Mesa baja', box: 'structure', crop: [444, 67, 192, 143], bounds: [32, 57, 17, 14] },
         { id: 'rocker', label: 'Mecedora', box: 'structure', crop: [676, 32, 158, 192], bounds: [61, 37, 14, 19] },
         { id: 'firewood', label: 'Leña', box: 'fireplace', crop: [24, 259, 169, 184], bounds: [41, 46, 9, 11] },
-        { id: 'kettle', label: 'Pava de cobre', box: 'fireplace', crop: [238, 264, 164, 180], bounds: [36, 26, 7, 8] },
+        { id: 'kettle', label: 'Pava de cobre', box: 'fireplace', crop: [238, 264, 164, 180], bounds: [36.5, 27.5, 6.5, 7.5] },
         { id: 'mugs', label: 'Tazas', box: 'fireplace', crop: [449, 298, 181, 134], bounds: [38, 55, 8, 7], support: 'table' },
-        { id: 'candles', label: 'Velas', box: 'fireplace', crop: [694, 277, 118, 157], bounds: [42.5, 25.5, 5, 8] },
+        { id: 'candles', label: 'Velas', box: 'fireplace', crop: [694, 277, 118, 157], bounds: [42, 26.5, 4.8, 7.5] },
         { id: 'lanterns', label: 'Faroles', box: 'dock', crop: [27, 483, 164, 194], bounds: [71, 43, 8, 11] },
         { id: 'tacklebox', label: 'Caja de pesca', box: 'dock', crop: [236, 508, 177, 158], bounds: [52, 46, 10, 9] },
         { id: 'boots', label: 'Botas', box: 'dock', crop: [459, 487, 159, 188], bounds: [51, 55, 8, 10] },
@@ -953,6 +965,18 @@ const KikiLevels = (() => {
           height: 26,
           aspectRatio: '724 / 1086',
           flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester en la panadería de la luna',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 34,
+          bottom: 14,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: true
         }
       ],
       clue: null,
@@ -972,12 +996,12 @@ const KikiLevels = (() => {
         { id: 'shelf', label: 'Estante', box: 'furniture', crop: [694, 21, 124, 202], bounds: [45, 29, 11, 23] },
         { id: 'table', label: 'Mesada', box: 'furniture', crop: [231, 50, 186, 168], bounds: [32, 54, 21, 19] },
         { id: 'case', label: 'Vitrina', box: 'furniture', crop: [454, 29, 174, 194], bounds: [51, 56, 20, 22] },
-        { id: 'tray', label: 'Bandeja', box: 'baking', crop: [15, 301, 186, 115], bounds: [68.5, 47.5, 8, 5.2], support: 'oven' },
+        { id: 'tray', label: 'Bandeja', box: 'baking', crop: [15, 301, 186, 115], bounds: [38.5, 60.5, 8.8, 5.2], support: 'table' },
         { id: 'peel', label: 'Pala', box: 'baking', crop: [234, 272, 181, 169], bounds: [58.5, 42, 7, 12], support: 'oven' },
         { id: 'rolling', label: 'Rodillo', box: 'baking', crop: [452, 284, 176, 144], bounds: [35, 57, 7, 6], support: 'table' },
         { id: 'bowl', label: 'Masa', box: 'baking', crop: [677, 294, 158, 132], bounds: [41, 52, 7, 7], support: 'table' },
-        { id: 'flour', label: 'Harina', box: 'ingredients', crop: [53, 498, 110, 174], bounds: [48, 34, 4, 6.4], support: 'shelf' },
-        { id: 'sugar', label: 'Azúcar', box: 'ingredients', crop: [271, 500, 106, 172], bounds: [51.5, 32.5, 3.8, 6.2], support: 'shelf' },
+        { id: 'flour', label: 'Harina', box: 'ingredients', crop: [53, 498, 110, 174], bounds: [48.2, 31.2, 3.8, 6], support: 'shelf' },
+        { id: 'sugar', label: 'Azúcar', box: 'ingredients', crop: [271, 500, 106, 172], bounds: [51.5, 29.8, 3.6, 5.8], support: 'shelf' },
         { id: 'eggs', label: 'Huevos', box: 'ingredients', crop: [467, 500, 146, 171], bounds: [37.5, 51, 6, 7], support: 'table' },
         { id: 'honey', label: 'Miel', box: 'ingredients', crop: [696, 500, 120, 172], bounds: [60.2, 32.5, 4.4, 6.5] },
         { id: 'croissant', label: 'Medialunas', box: 'pastries', crop: [18, 750, 180, 130], bounds: [54, 60, 7.5, 5.8], support: 'case' },
@@ -1020,6 +1044,18 @@ const KikiLevels = (() => {
           height: 26,
           aspectRatio: '724 / 1086',
           flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester en el invernadero de cristal',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 43,
+          bottom: 15,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: true
         }
       ],
       clue: null,
@@ -1043,14 +1079,14 @@ const KikiLevels = (() => {
         { id: 'sack', label: 'Compost', box: 'soil', crop: [251, 257, 147, 180], bounds: [25.5, 61, 7.8, 9.5], support: 'cart' },
         { id: 'trowel', label: 'Pala', box: 'soil', crop: [465, 265, 150, 167], bounds: [22, 46, 5.5, 6.5], support: 'bench_l' },
         { id: 'seedlings', label: 'Germinador', box: 'soil', crop: [663, 286, 186, 131], bounds: [27, 43, 9, 6.8], support: 'bench_l' },
-        { id: 'sprout', label: 'Brote lunar', box: 'plants', crop: [42, 470, 133, 209], bounds: [45, 31, 9, 15.5], support: 'pot' },
+        { id: 'sprout', label: 'Brote lunar', box: 'plants', crop: [42, 470, 133, 209], bounds: [45, 34, 9, 15.5], support: 'pot' },
         { id: 'succulents', label: 'Suculentas', box: 'plants', crop: [233, 520, 178, 133], bounds: [19.5, 49, 8.5, 6.5], support: 'bench_l' },
         { id: 'fern', label: 'Helecho', box: 'plants', crop: [441, 481, 195, 195], bounds: [61, 37, 11, 11], support: 'bench_r' },
         { id: 'orchid', label: 'Orquídea', box: 'plants', crop: [675, 481, 160, 196], bounds: [69, 41, 9.5, 12], support: 'bench_r' },
         { id: 'watering', label: 'Regadera', box: 'water', crop: [16, 722, 183, 172], bounds: [30.5, 59, 7.2, 7.2], support: 'cart' },
         { id: 'mister', label: 'Pulverizador', box: 'water', crop: [269, 713, 106, 188], bounds: [30.5, 45.5, 4.4, 7.8], support: 'bench_l' },
         { id: 'lantern', label: 'Lámpara solar', box: 'water', crop: [488, 707, 104, 201], bounds: [46.5, 15, 6.5, 13] },
-        { id: 'thermo', label: 'Termómetro', box: 'water', crop: [716, 712, 80, 195], bounds: [35.2, 26, 3.8, 10] },
+        { id: 'thermo', label: 'Termómetro', box: 'water', crop: [716, 712, 80, 195], bounds: [62.6, 26.5, 3.6, 9.5] },
         { id: 'labels', label: 'Etiquetas', box: 'charm', crop: [42, 949, 138, 179], bounds: [26, 40, 5.5, 7], support: 'seedlings' },
         { id: 'chimes', label: 'Campanillas', box: 'charm', crop: [285, 933, 77, 202], bounds: [34, 16, 5, 14] },
         { id: 'stool', label: 'Banquito', box: 'charm', crop: [457, 953, 167, 177], bounds: [56, 62, 10, 11] },
@@ -1087,6 +1123,18 @@ const KikiLevels = (() => {
           height: 26,
           aspectRatio: '724 / 1086',
           flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester en el estudio de pintura',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 62,
+          bottom: 16,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: false
         }
       ],
       clue: null,
@@ -1154,6 +1202,18 @@ const KikiLevels = (() => {
           height: 26,
           aspectRatio: '724 / 1086',
           flipX: true
+        },
+        {
+          id: 'chester',
+          alt: 'Chester en la sala de música',
+          image: 'generated_images/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 63,
+          bottom: 17,
+          height: 14,
+          aspectRatio: '1374 / 1145',
+          flipX: false
         }
       ],
       clue: {

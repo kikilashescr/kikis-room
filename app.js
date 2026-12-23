@@ -678,7 +678,31 @@ function handleInvalidPlacement(item) {
   setStatus(piece?.wrongMessage || 'Probá en otro lugar.', 'error');
 }
 
-function place(target) {
+function spawnSnapGlide(fromRect, target) {
+  if (!fromRect || !target || !fromRect.width || !fromRect.height) return;
+  if (document.body.classList.contains('still')) return;
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spriteEl = target.firstElementChild;
+  if (!spriteEl) return;
+  const toRect = getTargetRect(target);
+  const flyer = spriteEl.cloneNode(true);
+  flyer.classList.add('snap-glide');
+  flyer.style.left = (fromRect.left + fromRect.width / 2) + 'px';
+  flyer.style.top = (fromRect.top + fromRect.height / 2) + 'px';
+  flyer.style.width = fromRect.width + 'px';
+  flyer.style.height = fromRect.height + 'px';
+  document.body.append(flyer);
+  requestAnimationFrame(() => {
+    flyer.style.left = (toRect.left + toRect.width / 2) + 'px';
+    flyer.style.top = (toRect.top + toRect.height / 2) + 'px';
+    flyer.style.width = toRect.width + 'px';
+    flyer.style.height = toRect.height + 'px';
+    flyer.style.opacity = '0.2';
+  });
+  scheduleTimer(() => flyer.remove(), 260);
+}
+
+function place(target, fromRect = null) {
   if (!selected) return;
   if (!target || target.disabled || !available(target) || target.dataset.target !== selected.dataset.item) {
     handleInvalidPlacement(selected);
@@ -690,6 +714,7 @@ function place(target) {
   practice.clear(placedItem);
   markPlaced(placedItem, target);
 
+  if (fromRect) spawnSnapGlide(fromRect, target);
   target.classList.add('just-placed');
   scheduleTimer(() => target.classList.remove('just-placed'), 650);
   spawnPlacementBurst(target);
@@ -926,6 +951,7 @@ function bindItem(item) {
       ghost.style.top = event.clientY + 'px';
     }
     const dropPoint = active ? getDropPoint(event, ghost) : { x: event.clientX, y: event.clientY };
+    const fromRect = active && ghost?.isConnected ? ghost.getBoundingClientRect() : null;
     cleanupDragState();
 
     // Tap without dragging keeps item selected for tap-to-place.
@@ -936,7 +962,7 @@ function bindItem(item) {
     // First check if the visual ghost center snaps onto a valid target (even near room edges).
     const matched = findMatchingTarget(dropPoint.x, dropPoint.y, isTouch);
     if (matched) {
-      place(matched);
+      place(matched, fromRect);
       return;
     }
 
