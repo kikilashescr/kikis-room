@@ -1,108 +1,837 @@
-// Each row maps a sprite crop (pixels) to its position in the attic (%).
-// List supporting furniture before the pieces it unlocks.
-const atticPieces = [
-  ['rug', 'Alfombra', 'textiles', [378,85,360,252], [30,59,40,27]],
-  ['bed', 'Cama', 'furniture', [14,0,348,366], [52,29,27,34]],
-  ['table', 'Mesita', 'furniture', [780,64,248,280], [40,44,12,17]],
-  ['books', 'Librero', 'furniture', [1115,20,308,344], [6,38,21,32]],
-  ['pouf', 'Puf', 'furniture', [721,388,354,300], [23,64,15,16]],
-  ['star', 'Cojín', 'textiles', [16,378,338,319], [58,36,9,12], 'bed'],
-  ['bunny', 'Conejo', 'textiles', [378,370,326,334], [25,54,10,15], 'pouf'],
-  ['slippers', 'Pantuflas', 'textiles', [1086,393,352,289], [62,63,10,10]],
-  ['lamp', 'Lámpara', 'decor', [50,716,279,362], [42,33,8,15], 'table'],
-  ['plant', 'Planta', 'decor', [369,705,332,371], [31,43,11,18]],
-  ['mirror', 'Espejo', 'decor', [752,710,297,365], [78,31,11,19]],
-  ['flowers', 'Tulipanes', 'decor', [1100,705,300,373], [13,30,8,14], 'books']
-];
-// Alternate floor positions keep the same size and stacking order.
+// Kiki's Room — Schema-driven level configuration system.
+// Exposes window.KikiLevels and preserves global `levels` for backward compatibility.
 
-// A piece specifies its sprite crop, room bounds (%), and optional support.
-// An alternate can override the support, including null for a fixed surface.
-const levels = [
-  {
-    id: 'atico', name: 'El rincón de Kiki', sheet: 'piezas', size: [1448,1086],
-    intro: 'Abrí Muebles para comenzar.', ending: '¡Tu rincón está listo! Vamos a merendar.',
-    boxes: { furniture: ['Muebles',0], textiles: ['Textiles',2], decor: ['Decoración',6] },
-    alternatives: { slippers: [48,82], plant: [12,61] },
-    pieces: atticPieces
-  },
-  {
-    id: 'cafe', name: 'La Cafetería Mágica', sheet: 'cafe', size: [1254,1254],
-    intro: '¡Hoy viene una amiga! ¿Preparamos la mesa junto a la ventana?',
-    ending: '¡La merienda está lista! Hay luz en la tienda de enfrente.',
-    boxes: { furniture: ['Muebles',0], kitchen: ['Cocina',2], tea: ['Merienda',6], magic: ['Encanto',10] },
-    alternatives: { mint: [39,37], flags: [56,1], vase: [59,40,'counter'] },
-    pieces: [
-      ['table','Mesa','furniture',[28,57,260,240],[14,53,29,29]],
-      ['counter','Mostrador','furniture',[314,92,313,198],[58,48,35,23]],
-      ['case','Vitrina','furniture',[646,17,277,279],[39,42,20,29]],
-      ['shelf','Repisa','furniture',[955,36,286,256],[63,15,24,25]],
-      ['machine','Cafetera','kitchen',[36,324,245,300],[76,34,13,17],'counter'],
-      ['beans','Café','kitchen',[352,340,235,276],[66,24,5,6],'shelf'],
-      ['milk','Lechera','kitchen',[666,377,255,226],[69,44,6,8],'machine'],
-      ['tray','Bandeja','kitchen',[943,373,311,228],[19,53,19,10],'table'],
-      ['cups','Tazas','tea',[1,717,310,147],[22,49,13,8],'tray'],
-      ['cookie','Galleta','tea',[337,658,263,248],[26,57,5,5],'tray'],
-      ['cake','Tarta','tea',[631,642,304,271],[45,48,8,7],'case'],
-      ['bread','Pan','tea',[942,638,310,287],[44,55,10,8],'case'],
-      ['mint','Menta','magic',[12,945,270,301],[8,42,9,14]],
-      ['flags','Guirnalda','magic',[312,1020,313,148],[12,21,32,12]],
-      ['vase','Florero','magic',[644,946,266,302],[78,22,6,8],'shelf'],
-      ['mat','Tapete','magic',[940,989,314,226],[38,78,24,14]]
-    ]
-  },
-  {
-    id: 'pociones', name: 'La Tienda de Pociones', sheet: 'pociones', size: [1122,1402],
-    intro: 'La estrella se apagó. ¿Me ayudás a devolverle su brillo?',
-    ending: '¡Volvió a brillar! ¿Ves la casita entre las estrellas?',
-    boxes: { furniture: ['Muebles',0], workshop: ['Taller',3], glass: ['Cristales',7], garden: ['Jardín',11], light: ['Luz',15] },
-    alternatives: { lavender: [31,32], fern: [85,58], globe: [11,39,null] },
-    pieces: [
-      ['desk','Mesa','furniture',[0,76,288,201],[14,59,31,25]],
-      ['cabinet','Armario','furniture',[326,0,200,287],[40,16,23,47]],
-      ['pedestal','Pedestal','furniture',[580,50,238,239],[66,60,18,23]],
-      ['shelf','Estante','furniture',[837,108,285,141],[7,49,21,12]],
-      ['stand','Atril','workshop',[11,304,253,253],[17,49,12,15],'desk'],
-      ['book','Libro','workshop',[280,340,285,214],[16,51,14,11],'stand'],
-      ['tray','Bandeja','workshop',[566,355,274,154],[31,59,12,6],'desk'],
-      ['rack','Soporte','workshop',[846,360,269,151],[42,37,19,10],'cabinet'],
-      ['moon','Luna','glass',[43,563,194,270],[43,34,5,10],'rack'],
-      ['sun','Sol','glass',[322,562,196,270],[49,34,5,10],'rack'],
-      ['cloud','Nube','glass',[602,562,194,270],[55,34,5,10],'rack'],
-      ['sphere','Esfera','glass',[867,568,230,260],[33,51,8,11],'tray'],
-      ['lavender','Lavanda','garden',[38,835,199,271],[27,32,7,15]],
-      ['fern','Helecho','garden',[266,842,292,259],[4,56,12,18]],
-      ['seeds','Semillas','garden',[563,852,270,246],[8,42,8,10],'shelf'],
-      ['globe','Terrario','garden',[852,831,254,273],[19,40,8,12],'shelf'],
-      ['base','Base','light',[0,1158,271,218],[68,57,14,9],'pedestal'],
-      ['jar','Frasco','light',[287,1106,267,293],[69,44,12,18],'base'],
-      ['wish','Estrella','light',[572,1130,241,223],[71,49,8,10],'jar'],
-      ['lid','Tapón','light',[878,1118,204,275],[72,36,6,10],'wish']
-    ]
-  },
-  {
-    id: 'jardin', name: 'El Jardín de las Mariposas', sheet: 'jardin-piezas', size: [1261,1247],
-    intro: 'El jardín necesita un poco de cariño. ¿Lo preparamos para las mariposas?',
-    ending: '¡El jardín está lleno de vida! Chester encontró su rincón favorito.',
-    boxes: { furniture: ['Muebles',0], garden: ['Jardinería',2], picnic: ['Picnic',6], butterflies: ['Mariposas',10] },
-    alternatives: { gloves: [67,72], plant: [76,37], blanket: [43,70] },
-    pieces: [
-      ['bench','Banco','furniture',[0,0,315,312],[14,48,25,22]],
-      ['table','Mesa de té','furniture',[315,0,315,312],[39,52,22,19]],
-      ['trellis','Arco de rosas','furniture',[630,0,315,312],[27,19,22,25]],
-      ['watering','Regadera','furniture',[945,0,315,312],[66,59,9,13]],
-      ['fountain','Fuente','garden',[0,312,315,312],[74,50,18,18]],
-      ['wheelbarrow','Carretilla','garden',[315,312,315,312],[8,59,20,17]],
-      ['tools','Herramientas','garden',[630,312,315,312],[18,72,12,12]],
-      ['gloves','Guantes','garden',[945,312,315,312],[55,72,10,9]],
-      ['birdhouse','Casita de pájaros','picnic',[0,624,315,312],[9,32,11,17]],
-      ['butterfly','Mariposario','picnic',[315,624,315,312],[50,30,16,20]],
-      ['plant','Plantita','picnic',[630,624,315,312],[84,38,9,15]],
-      ['seeds','Semillas','picnic',[945,624,315,312],[61,22,9,10]],
-      ['chester','Chester','butterflies',[0,936,315,311],[63,65,12,16]],
-      ['blanket','Manta','butterflies',[315,936,315,311],[36,70,26,14]],
-      ['berries','Fresas','butterflies',[630,936,315,311],[49,61,13,12]],
-      ['flags','Banderines','butterflies',[945,936,315,311],[34,10,35,10]]
-    ]
+const KikiLevels = (() => {
+  const DEFAULT_SCENE = {
+    image: '',
+    alt: '',
+    bgPosition: 'center center',
+    bgSize: 'cover',
+    thumbPosition: 'center center',
+    thumbSize: 'cover',
+    aspectRatio: '3 / 2',
+    celebration: 'sparkles'
+  };
+
+  function isFiniteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
   }
-];
+
+  function isNonEmptyString(value) {
+    return typeof value === 'string' && value.trim().length > 0;
+  }
+
+  function normalizeBoxes(rawBoxes) {
+    const entries = [];
+    if (Array.isArray(rawBoxes)) {
+      for (const entry of rawBoxes) {
+        if (!entry || typeof entry !== 'object') continue;
+        entries.push({
+          id: String(entry.id ?? '').trim(),
+          label: String(entry.label ?? '').trim(),
+          unlockAt: Number(entry.unlockAt ?? 0)
+        });
+      }
+    } else if (rawBoxes && typeof rawBoxes === 'object') {
+      for (const [id, value] of Object.entries(rawBoxes)) {
+        if (Array.isArray(value)) {
+          entries.push({
+            id: String(id).trim(),
+            label: String(value[0] ?? '').trim(),
+            unlockAt: Number(value[1] ?? 0)
+          });
+        } else if (value && typeof value === 'object') {
+          entries.push({
+            id: String(value.id ?? id).trim(),
+            label: String(value.label ?? '').trim(),
+            unlockAt: Number(value.unlockAt ?? 0)
+          });
+        }
+      }
+    }
+
+    const boxes = {};
+    const boxTotals = {};
+    const boxList = entries.map(entry => {
+      boxes[entry.id] = [entry.label, entry.unlockAt];
+      boxTotals[entry.id] = 0;
+      return {
+        id: entry.id,
+        label: entry.label,
+        unlockAt: entry.unlockAt,
+        total: 0
+      };
+    });
+
+    return { boxes, boxList, boxTotals };
+  }
+
+  function normalizePiece(rawPiece) {
+    if (Array.isArray(rawPiece)) {
+      const [id, label, box, crop, bounds, support = null, extras = null] = rawPiece;
+      const meta = extras && typeof extras === 'object' ? extras : {};
+      return {
+        id: String(id ?? '').trim(),
+        label: String(label ?? '').trim(),
+        box: String(box ?? '').trim(),
+        crop: Array.isArray(crop) ? crop.slice(0, 4).map(Number) : null,
+        image: isNonEmptyString(meta.image) ? meta.image.trim() : null,
+        bounds: Array.isArray(bounds) ? bounds.slice(0, 4).map(Number) : null,
+        support: isNonEmptyString(support) ? support.trim() : null,
+        zIndex: isFiniteNumber(meta.zIndex) ? meta.zIndex : null,
+        wrongMessage: isNonEmptyString(meta.wrongMessage) ? meta.wrongMessage.trim() : null,
+        missingSupportMessage: isNonEmptyString(meta.missingSupportMessage)
+          ? meta.missingSupportMessage.trim()
+          : null
+      };
+    }
+
+    const piece = rawPiece && typeof rawPiece === 'object' ? rawPiece : {};
+    return {
+      id: String(piece.id ?? '').trim(),
+      label: String(piece.label ?? '').trim(),
+      box: String(piece.box ?? '').trim(),
+      crop: Array.isArray(piece.crop) ? piece.crop.slice(0, 4).map(Number) : null,
+      image: isNonEmptyString(piece.image) ? piece.image.trim() : null,
+      bounds: Array.isArray(piece.bounds) ? piece.bounds.slice(0, 4).map(Number) : null,
+      support: isNonEmptyString(piece.support) ? piece.support.trim() : null,
+      zIndex: isFiniteNumber(piece.zIndex) ? piece.zIndex : null,
+      wrongMessage: isNonEmptyString(piece.wrongMessage) ? piece.wrongMessage.trim() : null,
+      missingSupportMessage: isNonEmptyString(piece.missingSupportMessage)
+        ? piece.missingSupportMessage.trim()
+        : null
+    };
+  }
+
+  function toPieceTuple(piece) {
+    const tuple = [piece.id, piece.label, piece.box, piece.crop, piece.bounds];
+    if (piece.support) tuple.push(piece.support);
+    return tuple;
+  }
+
+  function normalizeScene(rawScene, fallbackAlt) {
+    const scene = rawScene && typeof rawScene === 'object' ? rawScene : {};
+    const bgPosition = isNonEmptyString(scene.bgPosition)
+      ? scene.bgPosition.trim()
+      : DEFAULT_SCENE.bgPosition;
+    const bgSize = isNonEmptyString(scene.bgSize)
+      ? scene.bgSize.trim()
+      : DEFAULT_SCENE.bgSize;
+
+    return {
+      image: isNonEmptyString(scene.image) ? scene.image.trim() : DEFAULT_SCENE.image,
+      alt: typeof scene.alt === 'string' ? scene.alt.trim() : (fallbackAlt || ''),
+      bgPosition,
+      bgSize,
+      thumbPosition: isNonEmptyString(scene.thumbPosition)
+        ? scene.thumbPosition.trim()
+        : bgPosition,
+      thumbSize: isNonEmptyString(scene.thumbSize)
+        ? scene.thumbSize.trim()
+        : bgSize,
+      aspectRatio: isNonEmptyString(scene.aspectRatio)
+        ? scene.aspectRatio.trim()
+        : DEFAULT_SCENE.aspectRatio,
+      celebration: isNonEmptyString(scene.celebration)
+        ? scene.celebration.trim()
+        : DEFAULT_SCENE.celebration
+    };
+  }
+
+  function normalizeCompanions(rawCompanions) {
+    if (!Array.isArray(rawCompanions)) return [];
+    return rawCompanions.map(raw => {
+      const comp = raw && typeof raw === 'object' ? raw : {};
+      return {
+        id: isNonEmptyString(comp.id) ? comp.id.trim() : 'companion',
+        alt: typeof comp.alt === 'string' ? comp.alt.trim() : '',
+        image: isNonEmptyString(comp.image) ? comp.image.trim() : '',
+        bgPosition: isNonEmptyString(comp.bgPosition) ? comp.bgPosition.trim() : 'center center',
+        bgSize: isNonEmptyString(comp.bgSize) ? comp.bgSize.trim() : 'contain',
+        left: Number(comp.left),
+        bottom: Number(comp.bottom),
+        height: Number(comp.height),
+        aspectRatio: isNonEmptyString(comp.aspectRatio) ? comp.aspectRatio.trim() : '2 / 3',
+        flipX: Boolean(comp.flipX)
+      };
+    });
+  }
+
+  function normalizeClue(rawClue) {
+    if (!rawClue || typeof rawClue !== 'object') return null;
+    return {
+      pieceId: isNonEmptyString(rawClue.pieceId) ? rawClue.pieceId.trim() : '',
+      buttonLabel: isNonEmptyString(rawClue.buttonLabel) ? rawClue.buttonLabel.trim() : '',
+      message: isNonEmptyString(rawClue.message) ? rawClue.message.trim() : ''
+    };
+  }
+
+  function normalizeAlternatives(rawAlternatives) {
+    const alternatives = {};
+    if (!rawAlternatives || typeof rawAlternatives !== 'object') return alternatives;
+    for (const [pieceId, spec] of Object.entries(rawAlternatives)) {
+      if (!Array.isArray(spec)) {
+        alternatives[pieceId] = spec;
+        continue;
+      }
+      const normalized = [Number(spec[0]), Number(spec[1])];
+      if (spec.length >= 3) {
+        normalized.push(spec[2] === null || spec[2] === '' ? null : String(spec[2]).trim());
+      }
+      alternatives[pieceId] = normalized;
+    }
+    return alternatives;
+  }
+
+  function validateLevel(level) {
+    const errors = [];
+    const prefix = `Nivel "${level?.id || '(sin id)'}"`;
+
+    if (!level || typeof level !== 'object') {
+      return { valid: false, errors: ['Configuración de nivel inválida (se esperaba un objeto).'] };
+    }
+    if (!isNonEmptyString(level.id)) errors.push(`${prefix}: falta un id válido.`);
+    if (!isNonEmptyString(level.name)) errors.push(`${prefix}: falta un nombre válido.`);
+    if (!isNonEmptyString(level.intro)) errors.push(`${prefix}: falta el texto intro.`);
+    if (!isNonEmptyString(level.ending)) errors.push(`${prefix}: falta el texto ending.`);
+    if (!isNonEmptyString(level.nextLabel)) errors.push(`${prefix}: falta un nextLabel no vacío.`);
+
+    // Validate sprite sheet dimensions
+    const hasValidSize = Array.isArray(level.size) &&
+      level.size.length === 2 &&
+      isFiniteNumber(level.size[0]) && level.size[0] > 0 &&
+      isFiniteNumber(level.size[1]) && level.size[1] > 0;
+    if (!hasValidSize) {
+      errors.push(`${prefix}: size debe ser [ancho, alto] con valores positivos.`);
+    }
+
+    // Validate scene config
+    const scene = level.scene;
+    if (!scene || typeof scene !== 'object') {
+      errors.push(`${prefix}: falta la configuración de scene.`);
+    } else {
+      if (!isNonEmptyString(scene.image)) errors.push(`${prefix}: scene.image es obligatorio.`);
+      if (typeof scene.alt !== 'string') errors.push(`${prefix}: scene.alt debe ser una cadena.`);
+      if (!isNonEmptyString(scene.bgPosition)) errors.push(`${prefix}: scene.bgPosition inválido.`);
+      if (!isNonEmptyString(scene.bgSize)) errors.push(`${prefix}: scene.bgSize inválido.`);
+      if (!isNonEmptyString(scene.thumbPosition)) errors.push(`${prefix}: scene.thumbPosition inválido.`);
+      if (!isNonEmptyString(scene.thumbSize)) errors.push(`${prefix}: scene.thumbSize inválido.`);
+      if (!isNonEmptyString(scene.aspectRatio)) errors.push(`${prefix}: scene.aspectRatio inválido.`);
+      if (!isNonEmptyString(scene.celebration)) errors.push(`${prefix}: scene.celebration inválido.`);
+    }
+
+    // Validate companions
+    if (!Array.isArray(level.companions)) {
+      errors.push(`${prefix}: companions debe ser un arreglo.`);
+    } else {
+      const companionIds = new Set();
+      for (const comp of level.companions) {
+        if (!isNonEmptyString(comp.id)) {
+          errors.push(`${prefix}: companion sin id.`);
+        } else if (companionIds.has(comp.id)) {
+          errors.push(`${prefix}: companion id duplicado "${comp.id}".`);
+        } else {
+          companionIds.add(comp.id);
+        }
+        if (!isNonEmptyString(comp.image)) {
+          errors.push(`${prefix}: companion "${comp.id}" sin imagen.`);
+        }
+        if (!isFiniteNumber(comp.left) || !isFiniteNumber(comp.bottom) ||
+            !isFiniteNumber(comp.height) || comp.height <= 0) {
+          errors.push(`${prefix}: companion "${comp.id}" tiene coordenadas o altura inválidas.`);
+        }
+        if (!isNonEmptyString(comp.aspectRatio)) {
+          errors.push(`${prefix}: companion "${comp.id}" sin aspectRatio.`);
+        }
+      }
+    }
+
+    // Validate boxes
+    if (!Array.isArray(level.boxList) || level.boxList.length === 0) {
+      errors.push(`${prefix}: debe definir al menos una caja.`);
+    }
+    const boxIds = new Set();
+    const pieceCount = Array.isArray(level.pieceList) ? level.pieceList.length : 0;
+    for (const box of level.boxList || []) {
+      if (!isNonEmptyString(box.id)) {
+        errors.push(`${prefix}: hay una caja sin id.`);
+      } else if (boxIds.has(box.id)) {
+        errors.push(`${prefix}: caja duplicada "${box.id}".`);
+      } else {
+        boxIds.add(box.id);
+      }
+      if (!isNonEmptyString(box.label)) {
+        errors.push(`${prefix}: caja "${box.id}" sin etiqueta.`);
+      }
+      if (!isFiniteNumber(box.unlockAt) || box.unlockAt < 0 || !Number.isInteger(box.unlockAt)) {
+        errors.push(`${prefix}: caja "${box.id}" tiene unlockAt inválido (${box.unlockAt}).`);
+      } else if (pieceCount > 0 && box.unlockAt >= pieceCount) {
+        errors.push(`${prefix}: caja "${box.id}" tiene unlockAt (${box.unlockAt}) mayor o igual al total de piezas (${pieceCount}).`);
+      }
+      if (!isFiniteNumber(box.total) || box.total <= 0) {
+        errors.push(`${prefix}: caja "${box.id}" no tiene piezas asignadas.`);
+      }
+      if (level.boxTotals?.[box.id] !== box.total) {
+        errors.push(`${prefix}: boxTotals["${box.id}"] no coincide con boxList.`);
+      }
+    }
+
+    // Validate pieces
+    if (!Array.isArray(level.pieceList) || level.pieceList.length === 0) {
+      errors.push(`${prefix}: debe definir al menos una pieza.`);
+    }
+
+    const pieceMap = new Map();
+    const pieceOrder = new Map();
+    let usesSpriteSheet = false;
+
+    for (let i = 0; i < (level.pieceList || []).length; i++) {
+      const piece = level.pieceList[i];
+      const pLabel = `${prefix} · pieza "${piece?.id || '#' + i}"`;
+
+      if (!isNonEmptyString(piece.id)) {
+        errors.push(`${pLabel}: falta id.`);
+      } else if (pieceMap.has(piece.id)) {
+        errors.push(`${pLabel}: id de pieza duplicado.`);
+      } else {
+        pieceMap.set(piece.id, piece);
+        pieceOrder.set(piece.id, i);
+      }
+
+      if (!isNonEmptyString(piece.label)) {
+        errors.push(`${pLabel}: falta label.`);
+      }
+      if (!boxIds.has(piece.box)) {
+        errors.push(`${pLabel}: box "${piece.box}" no existe en boxes.`);
+      }
+
+      // Bounds validation (0..100%)
+      const bounds = piece.bounds;
+      if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(isFiniteNumber)) {
+        errors.push(`${pLabel}: bounds debe ser [left, top, width, height].`);
+      } else {
+        const [left, top, width, height] = bounds;
+        if (width <= 0 || height <= 0 || left < 0 || top < 0 ||
+            left + width > 100 || top + height > 100) {
+          errors.push(`${pLabel}: bounds [${bounds.join(', ')}] fuera del rango 0..100%.`);
+        }
+      }
+
+      // Sprite crop vs standalone image validation
+      if (piece.image === null) {
+        usesSpriteSheet = true;
+        const crop = piece.crop;
+        if (!Array.isArray(crop) || crop.length !== 4 || !crop.every(isFiniteNumber)) {
+          errors.push(`${pLabel}: falta crop válido [x, y, w, h] cuando image es null.`);
+        } else if (hasValidSize) {
+          const [x, y, w, h] = crop;
+          if (w <= 0 || h <= 0 || x < 0 || y < 0 ||
+              x + w > level.size[0] || y + h > level.size[1]) {
+            errors.push(
+              `${pLabel}: crop [${crop.join(', ')}] excede el tamaño de hoja [${level.size.join(', ')}].`
+            );
+          }
+        }
+      } else if (!isNonEmptyString(piece.image)) {
+        errors.push(`${pLabel}: image debe ser una ruta no vacía o null.`);
+      }
+
+      if (piece.zIndex !== null && !isFiniteNumber(piece.zIndex)) {
+        errors.push(`${pLabel}: zIndex debe ser un número finito o null.`);
+      }
+    }
+
+    if (usesSpriteSheet && !isNonEmptyString(level.sheet)) {
+      errors.push(`${prefix}: falta sheet para piezas que usan recorte de sprites.`);
+    }
+
+    // Validate support references, ordering, and absence of cycles
+    const supportEdges = new Map();
+    for (const piece of level.pieceList || []) {
+      const deps = new Set();
+      if (piece.support !== null) {
+        if (piece.support === piece.id) {
+          errors.push(`${prefix} · pieza "${piece.id}": no puede depender de sí misma.`);
+        } else if (!pieceMap.has(piece.support)) {
+          errors.push(`${prefix} · pieza "${piece.id}": support "${piece.support}" no existe.`);
+        } else {
+          deps.add(piece.support);
+          if (pieceOrder.get(piece.support) > pieceOrder.get(piece.id)) {
+            errors.push(
+              `${prefix} · pieza "${piece.id}": su soporte "${piece.support}" debe declararse antes en pieceList.`
+            );
+          }
+        }
+      }
+      supportEdges.set(piece.id, deps);
+    }
+
+    // Validate alternatives bounds and supports
+    if (level.alternatives && typeof level.alternatives === 'object') {
+      for (const [pieceId, alt] of Object.entries(level.alternatives)) {
+        const altLabel = `${prefix} · alternativa "${pieceId}"`;
+        const piece = pieceMap.get(pieceId);
+        if (!piece) {
+          errors.push(`${altLabel}: refiere a una pieza inexistente.`);
+          continue;
+        }
+        if (!Array.isArray(alt) || alt.length < 2 || alt.length > 3 ||
+            !isFiniteNumber(alt[0]) || !isFiniteNumber(alt[1])) {
+          errors.push(`${altLabel}: debe ser [left, top] o [left, top, support].`);
+          continue;
+        }
+        if (Array.isArray(piece.bounds) && piece.bounds.length === 4) {
+          const [altLeft, altTop] = alt;
+          const [, , width, height] = piece.bounds;
+          if (altLeft < 0 || altTop < 0 || altLeft + width > 100 || altTop + height > 100) {
+            errors.push(
+              `${altLabel}: posición [${altLeft}, ${altTop}] con tamaño [${width}, ${height}] sale del rango 0..100%.`
+            );
+          }
+        }
+        if (alt.length === 3 && alt[2] !== null) {
+          const altSupport = alt[2];
+          if (!isNonEmptyString(altSupport)) {
+            errors.push(`${altLabel}: support alternativo inválido.`);
+          } else if (altSupport === pieceId) {
+            errors.push(`${altLabel}: support alternativo no puede ser la propia pieza.`);
+          } else if (!pieceMap.has(altSupport)) {
+            errors.push(`${altLabel}: support alternativo "${altSupport}" no existe.`);
+          } else {
+            supportEdges.get(pieceId)?.add(altSupport);
+            if (pieceOrder.get(altSupport) > pieceOrder.get(pieceId)) {
+              errors.push(
+                `${altLabel}: su soporte alternativo "${altSupport}" debe declararse antes en pieceList.`
+              );
+            }
+          }
+        }
+      }
+    }
+
+    // Explicit cycle detection across primary and alternative support edges
+    const visitState = new Map(); // 0 = unvisited, 1 = visiting, 2 = visited
+    function hasCycle(nodeId, stack) {
+      visitState.set(nodeId, 1);
+      for (const dep of supportEdges.get(nodeId) || []) {
+        const state = visitState.get(dep) || 0;
+        if (state === 1) {
+          errors.push(`${prefix}: ciclo de soportes detectado (${[...stack, dep].join(' -> ')}).`);
+          return true;
+        }
+        if (state === 0 && hasCycle(dep, [...stack, dep])) {
+          return true;
+        }
+      }
+      visitState.set(nodeId, 2);
+      return false;
+    }
+    for (const id of pieceMap.keys()) {
+      if ((visitState.get(id) || 0) === 0) {
+        hasCycle(id, [id]);
+      }
+    }
+
+    // Validate clue reference
+    if (level.clue !== null) {
+      if (!pieceMap.has(level.clue.pieceId)) {
+        errors.push(`${prefix}: clue.pieceId "${level.clue.pieceId}" no existe en pieceList.`);
+      }
+      if (!isNonEmptyString(level.clue.buttonLabel)) {
+        errors.push(`${prefix}: clue.buttonLabel es obligatorio.`);
+      }
+      if (!isNonEmptyString(level.clue.message)) {
+        errors.push(`${prefix}: clue.message es obligatorio.`);
+      }
+    }
+
+    return { valid: errors.length === 0, errors };
+  }
+
+  function defineLevel(rawConfig, options = {}) {
+    const config = rawConfig && typeof rawConfig === 'object' ? rawConfig : {};
+    const { boxes, boxList, boxTotals } = normalizeBoxes(config.boxes);
+    const rawPieces = Array.isArray(config.pieceList)
+      ? config.pieceList
+      : Array.isArray(config.pieces)
+        ? config.pieces
+        : [];
+    const pieceList = rawPieces.map(normalizePiece);
+
+    for (const piece of pieceList) {
+      if (Object.prototype.hasOwnProperty.call(boxTotals, piece.box)) {
+        boxTotals[piece.box] += 1;
+      }
+    }
+    for (const box of boxList) {
+      box.total = boxTotals[box.id] || 0;
+    }
+
+    const normalized = {
+      id: isNonEmptyString(config.id) ? config.id.trim() : '',
+      name: isNonEmptyString(config.name) ? config.name.trim() : '',
+      sheet: isNonEmptyString(config.sheet) ? config.sheet.trim() : '',
+      size: Array.isArray(config.size) ? config.size.slice(0, 2).map(Number) : [0, 0],
+      intro: isNonEmptyString(config.intro) ? config.intro.trim() : '',
+      ending: isNonEmptyString(config.ending) ? config.ending.trim() : '',
+      nextLabel: isNonEmptyString(config.nextLabel) ? config.nextLabel.trim() : '',
+      scene: normalizeScene(config.scene, config.name),
+      companions: normalizeCompanions(config.companions),
+      clue: normalizeClue(config.clue),
+      boxes,
+      boxList,
+      boxTotals,
+      alternatives: normalizeAlternatives(config.alternatives),
+      pieceList,
+      pieces: pieceList.map(toPieceTuple)
+    };
+
+    if (options.validate !== false) {
+      const check = validateLevel(normalized);
+      if (!check.valid) {
+        throw new Error(`KikiLevels.defineLevel falló:\n- ${check.errors.join('\n- ')}`);
+      }
+    }
+
+    return normalized;
+  }
+
+  const levels = [
+    defineLevel({
+      id: 'atico',
+      name: 'El rincón de Kiki',
+      sheet: 'piezas',
+      size: [1448, 1086],
+      intro: 'Abrí Muebles para comenzar.',
+      ending: '¡Tu rincón está listo! Vamos a merendar.',
+      nextLabel: 'Visitar la cafetería',
+      scene: {
+        image: 'generated_images/atico.png',
+        alt: 'Ático al atardecer con un ventanal a la izquierda',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'sparkles'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki',
+          image: 'generated_images/kiki-cozy.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 74,
+          bottom: 24,
+          height: 27,
+          aspectRatio: '2 / 3',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        textiles: ['Textiles', 2],
+        decor: ['Decoración', 6]
+      },
+      alternatives: {
+        slippers: [48, 82],
+        plant: [12, 61]
+      },
+      pieces: [
+        { id: 'rug', label: 'Alfombra', box: 'textiles', crop: [378, 85, 360, 252], bounds: [30, 59, 40, 27] },
+        { id: 'bed', label: 'Cama', box: 'furniture', crop: [14, 0, 348, 366], bounds: [52, 29, 27, 34] },
+        { id: 'table', label: 'Mesita', box: 'furniture', crop: [780, 64, 248, 280], bounds: [40, 44, 12, 17] },
+        { id: 'books', label: 'Librero', box: 'furniture', crop: [1115, 20, 308, 344], bounds: [6, 38, 21, 32] },
+        { id: 'pouf', label: 'Puf', box: 'furniture', crop: [721, 388, 354, 300], bounds: [23, 64, 15, 16] },
+        { id: 'star', label: 'Cojín', box: 'textiles', crop: [16, 378, 338, 319], bounds: [58, 36, 9, 12], support: 'bed' },
+        { id: 'bunny', label: 'Conejo', box: 'textiles', crop: [378, 370, 326, 334], bounds: [25, 54, 10, 15], support: 'pouf' },
+        { id: 'slippers', label: 'Pantuflas', box: 'textiles', crop: [1086, 393, 352, 289], bounds: [62, 63, 10, 10] },
+        { id: 'lamp', label: 'Lámpara', box: 'decor', crop: [50, 716, 279, 362], bounds: [42, 33, 8, 15], support: 'table' },
+        { id: 'plant', label: 'Planta', box: 'decor', crop: [369, 705, 332, 371], bounds: [31, 43, 11, 18] },
+        { id: 'mirror', label: 'Espejo', box: 'decor', crop: [752, 710, 297, 365], bounds: [78, 31, 11, 19] },
+        { id: 'flowers', label: 'Tulipanes', box: 'decor', crop: [1100, 705, 300, 373], bounds: [13, 30, 8, 14], support: 'books' }
+      ]
+    }),
+    defineLevel({
+      id: 'cafe',
+      name: 'La Cafetería Mágica',
+      sheet: 'cafe',
+      size: [1254, 1254],
+      intro: '¡Hoy viene una amiga! ¿Preparamos la mesa junto a la ventana?',
+      ending: '¡La merienda está lista! Hay luz en la tienda de enfrente.',
+      nextLabel: 'Visitar la tienda',
+      scene: {
+        image: 'generated_images/locales.png',
+        alt: 'Cafetería mágica en una tarde de lluvia',
+        bgPosition: 'center top',
+        bgSize: '100% 200%',
+        thumbPosition: 'center top',
+        thumbSize: '100% 200%',
+        aspectRatio: '3 / 2',
+        celebration: 'hearts'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en la cafetería',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 77,
+          bottom: 22,
+          height: 29,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        kitchen: ['Cocina', 2],
+        tea: ['Merienda', 6],
+        magic: ['Encanto', 10]
+      },
+      alternatives: {
+        mint: [39, 37],
+        flags: [56, 1],
+        vase: [59, 40, 'counter']
+      },
+      pieces: [
+        { id: 'table', label: 'Mesa', box: 'furniture', crop: [28, 57, 260, 240], bounds: [14, 53, 29, 29] },
+        { id: 'counter', label: 'Mostrador', box: 'furniture', crop: [314, 92, 313, 198], bounds: [58, 48, 35, 23] },
+        { id: 'case', label: 'Vitrina', box: 'furniture', crop: [646, 17, 277, 279], bounds: [39, 42, 20, 29] },
+        { id: 'shelf', label: 'Repisa', box: 'furniture', crop: [955, 36, 286, 256], bounds: [63, 15, 24, 25] },
+        { id: 'machine', label: 'Cafetera', box: 'kitchen', crop: [36, 324, 245, 300], bounds: [76, 34, 13, 17], support: 'counter' },
+        { id: 'beans', label: 'Café', box: 'kitchen', crop: [352, 340, 235, 276], bounds: [66, 24, 5, 6], support: 'shelf' },
+        { id: 'milk', label: 'Lechera', box: 'kitchen', crop: [666, 377, 255, 226], bounds: [69, 44, 6, 8], support: 'machine' },
+        { id: 'tray', label: 'Bandeja', box: 'kitchen', crop: [943, 373, 311, 228], bounds: [19, 53, 19, 10], support: 'table' },
+        {
+          id: 'cups',
+          label: 'Tazas',
+          box: 'tea',
+          crop: [1, 717, 310, 147],
+          bounds: [22, 49, 13, 8],
+          support: 'tray',
+          missingSupportMessage: '¿En qué podríamos servir la merienda? Primero colocá «Bandeja» de la caja Cocina.'
+        },
+        {
+          id: 'cookie',
+          label: 'Galleta',
+          box: 'tea',
+          crop: [337, 658, 263, 248],
+          bounds: [26, 57, 5, 5],
+          support: 'tray',
+          wrongMessage: 'Esa galleta la guardé para mi amiga.',
+          missingSupportMessage: '¿En qué podríamos servir la merienda? Primero colocá «Bandeja» de la caja Cocina.'
+        },
+        { id: 'cake', label: 'Tarta', box: 'tea', crop: [631, 642, 304, 271], bounds: [45, 48, 8, 7], support: 'case' },
+        { id: 'bread', label: 'Pan', box: 'tea', crop: [942, 638, 310, 287], bounds: [44, 55, 10, 8], support: 'case' },
+        { id: 'mint', label: 'Menta', box: 'magic', crop: [12, 945, 270, 301], bounds: [8, 42, 9, 14] },
+        { id: 'flags', label: 'Guirnalda', box: 'magic', crop: [312, 1020, 313, 148], bounds: [12, 21, 32, 12] },
+        { id: 'vase', label: 'Florero', box: 'magic', crop: [644, 946, 266, 302], bounds: [78, 22, 6, 8], support: 'shelf' },
+        { id: 'mat', label: 'Tapete', box: 'magic', crop: [940, 989, 314, 226], bounds: [38, 78, 24, 14] }
+      ]
+    }),
+    defineLevel({
+      id: 'pociones',
+      name: 'La Tienda de Pociones',
+      sheet: 'pociones',
+      size: [1122, 1402],
+      intro: 'La estrella se apagó. ¿Me ayudás a devolverle su brillo?',
+      ending: '¡Volvió a brillar! ¿Ves el jardín entre las estrellas?',
+      nextLabel: 'Visitar el jardín',
+      scene: {
+        image: 'generated_images/locales.png',
+        alt: 'Tienda de pociones al anochecer',
+        bgPosition: 'center bottom',
+        bgSize: '100% 200%',
+        thumbPosition: 'center bottom',
+        thumbSize: '100% 200%',
+        aspectRatio: '3 / 2',
+        celebration: 'constellation'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en la tienda de pociones',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'right center',
+          bgSize: '200% 100%',
+          left: 51,
+          bottom: 14,
+          height: 25,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: {
+        pieceId: 'book',
+        buttonLabel: 'Consultar el libro',
+        message: 'De izquierda a derecha: luna, sol y nube. Guardá la estrella antes de tapar el frasco.'
+      },
+      boxes: {
+        furniture: ['Muebles', 0],
+        workshop: ['Taller', 3],
+        glass: ['Cristales', 7],
+        garden: ['Jardín', 11],
+        light: ['Luz', 15]
+      },
+      alternatives: {
+        lavender: [31, 32],
+        fern: [85, 58],
+        globe: [11, 39, null]
+      },
+      pieces: [
+        { id: 'desk', label: 'Mesa', box: 'furniture', crop: [0, 76, 288, 201], bounds: [14, 59, 31, 25] },
+        { id: 'cabinet', label: 'Armario', box: 'furniture', crop: [326, 0, 200, 287], bounds: [40, 16, 23, 47] },
+        { id: 'pedestal', label: 'Pedestal', box: 'furniture', crop: [580, 50, 238, 239], bounds: [66, 60, 18, 23] },
+        { id: 'shelf', label: 'Estante', box: 'furniture', crop: [837, 108, 285, 141], bounds: [7, 49, 21, 12] },
+        { id: 'stand', label: 'Atril', box: 'workshop', crop: [11, 304, 253, 253], bounds: [17, 49, 12, 15], support: 'desk' },
+        { id: 'book', label: 'Libro', box: 'workshop', crop: [280, 340, 285, 214], bounds: [16, 51, 14, 11], support: 'stand' },
+        { id: 'tray', label: 'Bandeja', box: 'workshop', crop: [566, 355, 274, 154], bounds: [31, 59, 12, 6], support: 'desk' },
+        { id: 'rack', label: 'Soporte', box: 'workshop', crop: [846, 360, 269, 151], bounds: [42, 37, 19, 10], support: 'cabinet' },
+        { id: 'moon', label: 'Luna', box: 'glass', crop: [43, 563, 194, 270], bounds: [43, 34, 5, 10], support: 'rack' },
+        { id: 'sun', label: 'Sol', box: 'glass', crop: [322, 562, 196, 270], bounds: [49, 34, 5, 10], support: 'rack' },
+        { id: 'cloud', label: 'Nube', box: 'glass', crop: [602, 562, 194, 270], bounds: [55, 34, 5, 10], support: 'rack' },
+        { id: 'sphere', label: 'Esfera', box: 'glass', crop: [867, 568, 230, 260], bounds: [33, 51, 8, 11], support: 'tray' },
+        { id: 'lavender', label: 'Lavanda', box: 'garden', crop: [38, 835, 199, 271], bounds: [27, 32, 7, 15] },
+        { id: 'fern', label: 'Helecho', box: 'garden', crop: [266, 842, 292, 259], bounds: [4, 56, 12, 18] },
+        { id: 'seeds', label: 'Semillas', box: 'garden', crop: [563, 852, 270, 246], bounds: [8, 42, 8, 10], support: 'shelf' },
+        { id: 'globe', label: 'Terrario', box: 'garden', crop: [852, 831, 254, 273], bounds: [19, 40, 8, 12], support: 'shelf' },
+        { id: 'base', label: 'Base', box: 'light', crop: [0, 1158, 271, 218], bounds: [68, 57, 14, 9], support: 'pedestal' },
+        { id: 'jar', label: 'Frasco', box: 'light', crop: [287, 1106, 267, 293], bounds: [69, 44, 12, 18], support: 'base' },
+        { id: 'wish', label: 'Estrella', box: 'light', crop: [572, 1130, 241, 223], bounds: [71, 49, 8, 10], support: 'jar' },
+        {
+          id: 'lid',
+          label: 'Tapón',
+          box: 'light',
+          crop: [878, 1118, 204, 275],
+          bounds: [72, 36, 6, 10],
+          support: 'wish',
+          missingSupportMessage: 'Creo que todavía falta algo que brille. Primero colocá «Estrella» de la caja Luz.'
+        }
+      ]
+    }),
+    defineLevel({
+      id: 'jardin',
+      name: 'El Jardín de las Mariposas',
+      sheet: 'jardin-piezas',
+      size: [1261, 1247],
+      intro: 'El jardín necesita un poco de cariño. ¿Lo preparamos para las mariposas?',
+      ending: '¡El jardín está lleno de vida! Chester encontró su rincón favorito.',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'generated_images/jardin-mariposas.png',
+        alt: 'Jardín luminoso preparado para las mariposas',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'butterflies'
+      },
+      companions: [
+        {
+          id: 'kiki',
+          alt: 'Kiki en el jardín',
+          image: 'generated_images/kiki-locales.png',
+          bgPosition: 'left center',
+          bgSize: '200% 100%',
+          left: 78,
+          bottom: 18,
+          height: 27,
+          aspectRatio: '724 / 1086',
+          flipX: true
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        garden: ['Jardinería', 2],
+        picnic: ['Picnic', 6],
+        butterflies: ['Mariposas', 10]
+      },
+      alternatives: {
+        gloves: [67, 72],
+        plant: [76, 37],
+        blanket: [43, 70]
+      },
+      pieces: [
+        { id: 'bench', label: 'Banco', box: 'furniture', crop: [0, 0, 315, 312], bounds: [14, 48, 25, 22] },
+        { id: 'table', label: 'Mesa de té', box: 'furniture', crop: [315, 0, 315, 312], bounds: [39, 52, 22, 19] },
+        { id: 'trellis', label: 'Arco de rosas', box: 'furniture', crop: [630, 0, 315, 312], bounds: [27, 19, 22, 25] },
+        { id: 'watering', label: 'Regadera', box: 'furniture', crop: [945, 0, 315, 312], bounds: [66, 59, 9, 13] },
+        { id: 'fountain', label: 'Fuente', box: 'garden', crop: [0, 312, 315, 312], bounds: [74, 50, 18, 18] },
+        { id: 'wheelbarrow', label: 'Carretilla', box: 'garden', crop: [315, 312, 315, 312], bounds: [8, 59, 20, 17] },
+        { id: 'tools', label: 'Herramientas', box: 'garden', crop: [630, 312, 315, 312], bounds: [18, 72, 12, 12] },
+        { id: 'gloves', label: 'Guantes', box: 'garden', crop: [945, 312, 315, 312], bounds: [55, 72, 10, 9] },
+        { id: 'birdhouse', label: 'Casita de pájaros', box: 'picnic', crop: [0, 624, 315, 312], bounds: [9, 32, 11, 17] },
+        { id: 'butterfly', label: 'Mariposario', box: 'picnic', crop: [315, 624, 315, 312], bounds: [50, 30, 16, 20] },
+        { id: 'plant', label: 'Plantita', box: 'picnic', crop: [630, 624, 315, 312], bounds: [84, 38, 9, 15] },
+        { id: 'seeds', label: 'Semillas', box: 'picnic', crop: [945, 624, 315, 312], bounds: [61, 22, 9, 10] },
+        { id: 'blanket', label: 'Manta', box: 'butterflies', crop: [315, 936, 315, 311], bounds: [36, 70, 26, 14] },
+        { id: 'berries', label: 'Fresas', box: 'butterflies', crop: [630, 936, 315, 311], bounds: [49, 61, 13, 12] },
+        { id: 'chester', label: 'Chester', box: 'butterflies', crop: null, image: 'generated_images/chester.png', bounds: [63, 65, 12, 16] },
+        { id: 'flags', label: 'Banderines', box: 'butterflies', crop: [945, 936, 315, 311], bounds: [34, 10, 35, 10] }
+      ]
+    })
+  ];
+
+  function getLevel(indexOrId) {
+    if (typeof indexOrId === 'number' && Number.isInteger(indexOrId)) {
+      return levels[indexOrId] ?? null;
+    }
+    if (typeof indexOrId === 'string') {
+      const trimmed = indexOrId.trim();
+      const byId = levels.find(level => level.id === trimmed);
+      if (byId) return byId;
+      if (/^\d+$/.test(trimmed)) {
+        return levels[Number(trimmed)] ?? null;
+      }
+    }
+    return null;
+  }
+
+  function validateAll(targetLevels = levels) {
+    const errors = [];
+    if (!Array.isArray(targetLevels) || targetLevels.length === 0) {
+      return { valid: false, errors: ['Debe existir al menos un nivel registrado.'] };
+    }
+
+    const levelIds = new Set();
+    for (const level of targetLevels) {
+      if (isNonEmptyString(level?.id)) {
+        if (levelIds.has(level.id)) {
+          errors.push(`ID de nivel duplicado: "${level.id}".`);
+        } else {
+          levelIds.add(level.id);
+        }
+      }
+      const result = validateLevel(level);
+      if (!result.valid) {
+        errors.push(...result.errors);
+      }
+    }
+
+    return { valid: errors.length === 0, errors };
+  }
+
+  return {
+    levels,
+    defineLevel,
+    getLevel,
+    validateLevel,
+    validateAll
+  };
+})();
+
+if (typeof window !== 'undefined') {
+  window.KikiLevels = KikiLevels;
+} else if (typeof globalThis !== 'undefined') {
+  globalThis.window = globalThis;
+  window.KikiLevels = KikiLevels;
+}
+
+const levels = window.KikiLevels.levels;
