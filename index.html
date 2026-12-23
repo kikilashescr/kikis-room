@@ -4,28 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#171c3c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kiki's Room">
   <link rel="apple-touch-icon" href="generated_images/icon-180.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="platform.css?v=24">
   <title>Kiki's Room</title>
 </head>
 <body>
   <main class="home" id="home">
-    <img class="hero" src="generated_images/kiki-cozy.png" alt="Kiki abraza una estrella de peluche">
+    <img class="hero" src="generated_images/kiki-cozy.png" alt="Kiki abraza una estrella de peluche" draggable="false">
     <div class="menu" id="menu">
       <h1>Kiki’s<br>Room</h1>
-      <button class="primary" data-page="game">Jugar</button>
-      <button data-page="rooms">Habitaciones</button>
-      <button data-page="settings">Ajustes</button>
+      <button type="button" class="primary" data-page="game">Jugar</button>
+      <button type="button" data-page="rooms">Habitaciones</button>
+      <button type="button" data-page="settings">Ajustes</button>
     </div>
     <section class="menu panel" id="rooms" hidden>
       <h2>Habitaciones</h2>
-      <button data-page="game" data-level="0"></button>
-      <button data-page="game" data-level="1"></button>
-      <button data-page="game" data-level="2"></button>
-      <button data-page="game" data-level="3"></button>
+      <div id="rooms-list" class="rooms-list"></div>
       <small>Próximamente<br>La Biblioteca de las Nubes<br>La Casita junto al Lago</small>
-      <button data-page="menu">Volver</button>
+      <button type="button" data-page="menu">Volver</button>
     </section>
     <section class="menu panel" id="settings" hidden>
       <h2>Ajustes</h2>
@@ -42,23 +44,52 @@
         <button type="button" id="hide-secret">Ocultar Secret settings</button>
       </div>
       <label><input type="checkbox" id="still"> Reducir movimiento</label>
-      <button data-page="menu">Volver</button>
+      <button type="button" id="reset-progress" class="secondary-action">Reiniciar progreso</button>
+      <button type="button" data-page="menu">Volver</button>
     </section>
   </main>
   <main class="game-shell" id="game" hidden>
-    <header><button data-page="menu">‹ Inicio</button><h1>El rincón de Kiki</h1><button id="hint" aria-pressed="false">💡 Pista</button></header>
-    <section class="room" aria-label="El rincón de Kiki">
-      <img src="generated_images/atico.png" draggable="false" alt="Ático al atardecer con un ventanal a la izquierda">
-      <img class="guest" src="generated_images/kiki-cozy.png" alt="Kiki" draggable="false">
-    </section>
+    <header>
+      <button type="button" data-page="menu">‹ Inicio</button>
+      <div class="header-title">
+        <h1 id="room-title">El rincón de Kiki</h1>
+        <span id="room-progress" class="progress-pill" aria-live="polite">0/12</span>
+      </div>
+      <button type="button" id="hint" aria-pressed="false">💡 Pista</button>
+    </header>
+    <div class="stage">
+      <section class="room" aria-label="El rincón de Kiki">
+        <img class="room-bg" src="generated_images/atico.png" draggable="false" alt="Ático al atardecer con un ventanal a la izquierda">
+        <div class="fx-layer" aria-hidden="true"></div>
+      </section>
+      <div id="completion-overlay" class="completion-overlay" hidden role="dialog" aria-modal="false" aria-labelledby="completion-title">
+        <div class="completion-card">
+          <div class="completion-badge" aria-hidden="true">✦</div>
+          <h2 id="completion-title">¡Habitación completa!</h2>
+          <p id="completion-message"></p>
+          <p id="completion-stats" class="completion-stats"></p>
+          <div class="completion-actions">
+            <button id="advance" type="button" class="primary-action"></button>
+            <button id="view-room" type="button">Ver habitación</button>
+            <button id="again" type="button">Volver a jugar</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <section class="tray" aria-label="Objetos disponibles">
+      <div class="boxes" role="group" aria-label="Cajas de objetos"></div>
       <div class="items"></div>
     </section>
-    <button id="book-clue" hidden>Consultar el libro</button>
-    <p id="status" role="status">Abrí una caja para comenzar.</p>
-    <button id="advance" hidden></button>
-    <button id="solve-level" hidden>Resolver nivel</button>
-    <button id="again" hidden>Volver a jugar</button>
+    <div class="game-controls">
+      <button id="book-clue" type="button" hidden>Consultar el libro</button>
+      <p id="status" role="status" aria-live="polite">Abrí una caja para comenzar.</p>
+      <div id="completed-bar" class="completed-bar" hidden>
+        <button id="reopen-completion" type="button">Ver resumen</button>
+        <button id="advance-bar" type="button" class="primary-action"></button>
+        <button id="again-bar" type="button">Volver a jugar</button>
+      </div>
+      <button id="solve-level" type="button" hidden>Resolver nivel</button>
+    </div>
   </main>
   <dialog id="quiz" aria-labelledby="quiz-title">
     <button id="close-quiz" aria-label="Volver al juego">×</button>
@@ -70,8 +101,9 @@
     <button id="next" hidden>Siguiente</button>
     <small>Si fallás alguna, la pista tarda 30 segundos. Podés seguir decorando.</small>
   </dialog>
-  <script src="practice.js?v=23"></script>
-  <script src="levels.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="platform.js?v=24"></script>
+  <script src="practice.js?v=24"></script>
+  <script src="levels.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

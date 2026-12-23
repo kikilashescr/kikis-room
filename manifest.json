@@ -1,21 +1,28 @@
 {
+  "id": "./",
   "name": "Kiki's Room",
   "short_name": "Kiki's Room",
+  "description": "Juego cozy de organización y decoración para iPad. Abrí cajas, descubrí objetos y decorá las habitaciones mágicas de Kiki.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#10142d",
   "theme_color": "#171c3c",
+  "lang": "es",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
       "src": "generated_images/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "generated_images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
-  ],
-  "lang": "es"
+  ]
 }
