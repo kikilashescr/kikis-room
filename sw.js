@@ -1,4 +1,4 @@
-const version = 'kiki-room-v34';
+const version = 'kiki-room-v35';
 const assets = [
   './',
   'index.html',
