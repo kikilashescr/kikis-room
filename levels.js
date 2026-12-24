@@ -1371,8 +1371,8 @@ const KikiLevels = (() => {
           image: 'generated_images/chester.png',
           bgPosition: 'center center',
           bgSize: 'contain',
-          left: 58,
-          bottom: 16,
+          left: 65,
+          bottom: 15,
           height: 14,
           aspectRatio: '1374 / 1145',
           flipX: false
@@ -1387,30 +1387,29 @@ const KikiLevels = (() => {
         details: ['Detalles', 15]
       },
       alternatives: {
-        backpack: [56, 61],
-        suitcase: [15, 65]
+        backpack: [62.5, 55.5, 'chair'],
+        suitcase: [24, 65]
       },
       pieces: [
-        { id: 'runner', label: 'Alfombra', box: 'details', crop: [657, 961, 196, 143], bounds: [30, 66, 32, 18] },
-        { id: 'bunk_low', label: 'Litera baja', box: 'cabin', crop: [17, 70, 183, 160], bounds: [60, 48, 22, 20] },
-        { id: 'bunk_high', label: 'Litera alta', box: 'cabin', crop: [233, 53, 185, 172], bounds: [62, 31, 21, 18] },
-        { id: 'table', label: 'Mesita', box: 'cabin', crop: [463, 71, 155, 161], bounds: [35, 54, 15, 16] },
-        { id: 'chair', label: 'Sillón', box: 'cabin', crop: [676, 54, 160, 183], bounds: [18, 49, 17, 21] },
-        { id: 'suitcase', label: 'Valija', box: 'luggage', crop: [30, 298, 157, 152], bounds: [49, 60, 11, 11] },
-        { id: 'trunk', label: 'Baúl', box: 'luggage', crop: [240, 294, 170, 158], bounds: [47, 50.5, 12, 11.5] },
-        { id: 'backpack', label: 'Mochila', box: 'luggage', crop: [464, 289, 152, 168], bounds: [21, 56, 8.5, 10], support: 'chair' },
-        { id: 'hatbox', label: 'Sombrerera', box: 'luggage', crop: [683, 299, 146, 144], bounds: [71, 20.5, 9, 9] },
-        { id: 'pillow', label: 'Almohada', box: 'rest', crop: [20, 517, 179, 150], bounds: [71, 50.5, 8.5, 7], support: 'bunk_low' },
-        { id: 'blanket', label: 'Manta', box: 'rest', crop: [235, 520, 188, 153], bounds: [64, 55.5, 10.5, 8], support: 'bunk_low' },
-        { id: 'cloud', label: 'Cojín nube', box: 'rest', crop: [451, 529, 179, 123], bounds: [71, 36.5, 8, 5.5], support: 'bunk_high' },
-        { id: 'star', label: 'Estrella', box: 'rest', crop: [680, 516, 152, 149], bounds: [68, 52.5, 6, 6], support: 'bunk_low' },
-        { id: 'ticket', label: 'Boleto', box: 'travel', crop: [21, 739, 177, 139], bounds: [37, 55.5, 5.8, 4.5], support: 'table' },
-        { id: 'map', label: 'Mapa estelar', box: 'travel', crop: [232, 734, 185, 150], bounds: [40.5, 53, 7.8, 6.2], support: 'table' },
-        { id: 'compass', label: 'Brújula', box: 'travel', crop: [463, 722, 155, 172], bounds: [39.5, 58, 4.8, 5.2], support: 'table' },
-        { id: 'thermos', label: 'Termo', box: 'travel', crop: [714, 721, 90, 176], bounds: [45, 49.5, 4.2, 8.2], support: 'table' },
-        { id: 'walllamp', label: 'Lamparita', box: 'details', crop: [44, 961, 130, 147], bounds: [6, 36, 7.5, 8.8] },
-        { id: 'mug', label: 'Chocolate', box: 'details', crop: [267, 946, 127, 162], bounds: [43.5, 56.5, 4.5, 5.5], support: 'table' },
-        { id: 'mask', label: 'Antifaz', box: 'details', crop: [454, 975, 173, 117], bounds: [66, 39.5, 5.5, 3.8], support: 'bunk_high' }
+        { id: 'runner', label: 'Alfombra', box: 'details', crop: [657, 961, 196, 143], bounds: [52, 77, 32, 17] },
+        { id: 'bunk_low', label: 'Cama', box: 'cabin', crop: [17, 70, 183, 160], bounds: [40, 52, 21.5, 19.5] },
+        { id: 'table', label: 'Mesita', box: 'cabin', crop: [463, 71, 155, 161], bounds: [44.5, 82, 15, 15.5] },
+        { id: 'chair', label: 'Sillón', box: 'cabin', crop: [676, 54, 160, 183], bounds: [61, 52.5, 16.5, 20.5] },
+        { id: 'suitcase', label: 'Valija', box: 'luggage', crop: [30, 298, 157, 152], bounds: [49, 63.5, 11, 10.5] },
+        { id: 'trunk', label: 'Baúl', box: 'luggage', crop: [240, 294, 170, 158], bounds: [7, 66, 12, 11.5] },
+        { id: 'backpack', label: 'Mochila', box: 'luggage', crop: [464, 289, 152, 168], bounds: [62.5, 55.5, 8.5, 9.5], support: 'chair' },
+        { id: 'hatbox', label: 'Sombrerera', box: 'luggage', crop: [683, 299, 146, 144], bounds: [60.5, 81.5, 9, 8.8] },
+        { id: 'pillow', label: 'Almohada', box: 'rest', crop: [20, 517, 179, 150], bounds: [45, 54.5, 7.5, 6], support: 'bunk_low' },
+        { id: 'blanket', label: 'Manta', box: 'rest', crop: [235, 520, 188, 153], bounds: [44.5, 57, 10, 7.5], support: 'bunk_low' },
+        { id: 'cloud', label: 'Cojín nube', box: 'rest', crop: [451, 529, 179, 123], bounds: [70.5, 24.5, 8.5, 5.5] },
+        { id: 'star', label: 'Estrella', box: 'rest', crop: [680, 516, 152, 149], bounds: [65, 24.5, 6, 5.8] },
+        { id: 'ticket', label: 'Boleto', box: 'travel', crop: [21, 739, 177, 139], bounds: [8, 66, 5.5, 4.2], support: 'trunk' },
+        { id: 'map', label: 'Mapa estelar', box: 'travel', crop: [232, 734, 185, 150], bounds: [47.5, 82.5, 7.5, 6], support: 'table' },
+        { id: 'compass', label: 'Brújula', box: 'travel', crop: [463, 722, 155, 172], bounds: [51.5, 82, 4.8, 5.2], support: 'table' },
+        { id: 'thermos', label: 'Termo', box: 'travel', crop: [714, 721, 90, 176], bounds: [66, 65.5, 4.2, 8] },
+        { id: 'walllamp', label: 'Lamparita', box: 'details', crop: [44, 961, 130, 147], bounds: [48, 33.5, 7.2, 8.8] },
+        { id: 'mug', label: 'Chocolate', box: 'details', crop: [267, 946, 127, 162], bounds: [13.8, 63.5, 4.5, 5.5], support: 'trunk' },
+        { id: 'mask', label: 'Antifaz', box: 'details', crop: [454, 975, 173, 117], bounds: [46, 83, 5.5, 3.8], support: 'table' }
       ]
     })
   ];
