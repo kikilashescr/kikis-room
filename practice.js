@@ -103,6 +103,13 @@ const practice = (() => {
       ['Look! The golden thread ___ right now.', 'is shining', 'shone', 'was shining'],
       ['We ___ the fabric when Chester walked in.', 'were cutting', 'are cutting', 'will cut'],
       ['Tomorrow I ___ a pink bow to the cape.', 'will add', 'added', 'have added']
+    ],
+    tren: [
+      ['The night train always ___ at dusk.', 'leaves', 'leave', 'leaving'],
+      ['Last night we ___ shooting stars from the window.', 'saw', 'see', 'will see'],
+      ['Look! The express ___ through the mountains right now.', 'is gliding', 'glided', 'was gliding'],
+      ['Kiki ___ hot cocoa when the whistle blew.', 'was sipping', 'is sipping', 'will sip'],
+      ['Tomorrow we ___ at the observatory.', 'will arrive', 'arrived', 'have arrived']
     ]
   };
 
