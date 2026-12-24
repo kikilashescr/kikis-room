@@ -736,6 +736,54 @@ header p {
               opacity 0.22s ease;
 }
 
+.room.editor-active .target:not([data-alternate="true"]),
+.room.editor-active .companion {
+  display: block !important;
+  pointer-events: auto !important;
+  cursor: move;
+  outline: 1.5px dashed rgba(255, 240, 180, 0.7);
+  background: transparent;
+}
+
+.room.editor-active .target:not([data-alternate="true"]) .sprite {
+  opacity: 1 !important;
+}
+
+.room.editor-active .editor-selected {
+  outline: 3px solid #ffd56b !important;
+  z-index: 40 !important;
+}
+
+.editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: rgba(30, 32, 86, 0.92);
+  border: 1px solid rgba(255, 223, 171, 0.45);
+  font-size: 0.9rem;
+}
+
+.editor-bar[hidden] {
+  display: none;
+}
+
+.editor-bar button {
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #574075;
+  border: 1px solid rgba(255, 223, 171, 0.5);
+  font-weight: 650;
+}
+
+.editor-bar .primary-action {
+  background: linear-gradient(#ffe8d7, #ffafbd);
+  color: #48244c;
+}
+
 /* ==========================================================================
    Tray, Boxes & Items
    ========================================================================== */

@@ -1170,3 +1170,153 @@ solveLevel?.addEventListener('click', () => {
   updateMenu();
   loadLevel(index, { showCompletion: true });
 });
+
+// Secret Settings: Visual Position Editor Mode
+const editorMode = document.querySelector('#editor-mode');
+const editorBar = document.querySelector('#editor-bar');
+const editorInfo = document.querySelector('#editor-info');
+const editorSmaller = document.querySelector('#editor-smaller');
+const editorLarger = document.querySelector('#editor-larger');
+const editorCopy = document.querySelector('#editor-copy');
+let editorSelectedEl = null;
+let editorDrag = null;
+
+function round1(n) {
+  return Math.round(n * 10) / 10;
+}
+
+function updateEditorInfo() {
+  if (!editorInfo) return;
+  if (!editorSelectedEl) {
+    editorInfo.textContent = 'Tocá o arrastrá un objeto';
+    return;
+  }
+  if (editorSelectedEl.classList.contains('companion')) {
+    const id = editorSelectedEl.dataset.companion || 'companion';
+    editorInfo.textContent = `${id}: left ${round1(parseFloat(editorSelectedEl.style.left))}, bottom ${round1(parseFloat(editorSelectedEl.style.bottom))}, h ${round1(parseFloat(editorSelectedEl.style.height))}`;
+  } else {
+    const id = editorSelectedEl.dataset.target;
+    editorInfo.textContent = `${id}: [${round1(parseFloat(editorSelectedEl.style.left))}, ${round1(parseFloat(editorSelectedEl.style.top))}, ${round1(parseFloat(editorSelectedEl.style.width))}, ${round1(parseFloat(editorSelectedEl.style.height))}]`;
+  }
+}
+
+function syncEditorUI() {
+  const on = Boolean(editorMode?.checked);
+  room.classList.toggle('editor-active', on);
+  if (editorBar) editorBar.hidden = !on;
+  if (!on && editorSelectedEl) {
+    editorSelectedEl.classList.remove('editor-selected');
+    editorSelectedEl = null;
+  }
+  updateEditorInfo();
+}
+
+editorMode?.addEventListener('change', () => {
+  write('kiki.testing.editorMode', editorMode.checked);
+  syncEditorUI();
+});
+
+kikiSecret?.addEventListener('click', () => {
+  if (editorMode && !secretPractice.hidden) {
+    editorMode.checked = read('kiki.testing.editorMode', false) === true;
+    syncEditorUI();
+  }
+});
+
+room.addEventListener('pointerdown', event => {
+  if (!editorMode?.checked) return;
+  const el = event.target.closest('.target:not([data-alternate="true"]), .companion');
+  if (!el) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (editorSelectedEl && editorSelectedEl !== el) {
+    editorSelectedEl.classList.remove('editor-selected');
+  }
+  editorSelectedEl = el;
+  el.classList.add('editor-selected');
+  el.setPointerCapture?.(event.pointerId);
+  const rect = room.getBoundingClientRect();
+  editorDrag = {
+    el,
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    roomW: rect.width,
+    roomH: rect.height,
+    origLeft: parseFloat(el.style.left) || 0,
+    origTop: parseFloat(el.style.top) || 0,
+    origBottom: parseFloat(el.style.bottom) || 0,
+    isComp: el.classList.contains('companion')
+  };
+  updateEditorInfo();
+}, true);
+
+room.addEventListener('pointermove', event => {
+  if (!editorDrag || event.pointerId !== editorDrag.id) return;
+  event.preventDefault();
+  const dx = (event.clientX - editorDrag.startX) / editorDrag.roomW * 100;
+  const dy = (event.clientY - editorDrag.startY) / editorDrag.roomH * 100;
+  editorDrag.el.style.left = round1(editorDrag.origLeft + dx) + '%';
+  if (editorDrag.isComp) {
+    editorDrag.el.style.bottom = round1(editorDrag.origBottom - dy) + '%';
+  } else {
+    editorDrag.el.style.top = round1(editorDrag.origTop + dy) + '%';
+  }
+  updateEditorInfo();
+}, true);
+
+function endEditorDrag(event) {
+  if (!editorDrag || event.pointerId !== editorDrag.id) return;
+  editorDrag = null;
+}
+room.addEventListener('pointerup', endEditorDrag, true);
+room.addEventListener('pointercancel', endEditorDrag, true);
+
+function scaleEditorSelection(delta) {
+  if (!editorSelectedEl) return;
+  if (editorSelectedEl.classList.contains('companion')) {
+    const h = Math.max(5, round1((parseFloat(editorSelectedEl.style.height) || 20) + delta));
+    editorSelectedEl.style.height = h + '%';
+  } else {
+    const w = parseFloat(editorSelectedEl.style.width) || 10;
+    const h = parseFloat(editorSelectedEl.style.height) || 10;
+    const ratio = h / Math.max(1, w);
+    const nw = Math.max(3, round1(w + delta));
+    const nh = Math.max(3, round1(nw * ratio));
+    editorSelectedEl.style.width = nw + '%';
+    editorSelectedEl.style.height = nh + '%';
+  }
+  updateEditorInfo();
+}
+
+editorSmaller?.addEventListener('click', () => scaleEditorSelection(-1));
+editorLarger?.addEventListener('click', () => scaleEditorSelection(1));
+
+editorCopy?.addEventListener('click', async () => {
+  if (!level) return;
+  const piecesOut = {};
+  for (const t of targets) {
+    if (t.dataset.alternate === 'true') continue;
+    piecesOut[t.dataset.target] = [
+      round1(parseFloat(t.style.left)),
+      round1(parseFloat(t.style.top)),
+      round1(parseFloat(t.style.width)),
+      round1(parseFloat(t.style.height))
+    ];
+  }
+  const compOut = {};
+  for (const c of room.querySelectorAll('.companion')) {
+    compOut[c.dataset.companion || 'companion'] = {
+      left: round1(parseFloat(c.style.left)),
+      bottom: round1(parseFloat(c.style.bottom)),
+      height: round1(parseFloat(c.style.height))
+    };
+  }
+  const text = JSON.stringify({ level: level.id, companions: compOut, pieces: piecesOut }, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus('¡Coordenadas copiadas al portapapeles!', 'success');
+  } catch {
+    window.prompt('Copiá las coordenadas:', text);
+  }
+});

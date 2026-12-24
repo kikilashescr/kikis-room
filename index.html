@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="generated_images/icon-192.png">
   <link rel="apple-touch-icon" href="generated_images/icon-180.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=36">
   <link rel="stylesheet" href="platform.css?v=32">
   <title>Kiki's Room</title>
 </head>
@@ -42,6 +42,8 @@
         <small>Herramienta de testing. Enseña todos los destinos.</small>
         <label><input type="checkbox" id="show-solve-button"> Mostrar botón «Resolver nivel»</label>
         <small>Herramienta de testing dentro de cada habitación.</small>
+        <label><input type="checkbox" id="editor-mode"> Modo editor de posiciones</label>
+        <small>Arrastrá objetos o personajes para ajustar su ubicación y copiar las coordenadas.</small>
         <button type="button" id="hide-secret">Ocultar Secret settings</button>
       </div>
       <label><input type="checkbox" id="still"> Reducir movimiento</label>
@@ -90,6 +92,12 @@
         <button id="again-bar" type="button">Volver a jugar</button>
       </div>
       <button id="solve-level" type="button" hidden>Resolver nivel</button>
+      <div id="editor-bar" class="editor-bar" hidden>
+        <span id="editor-info">Tocá o arrastrá un objeto</span>
+        <button id="editor-smaller" type="button">− Tamaño</button>
+        <button id="editor-larger" type="button">+ Tamaño</button>
+        <button id="editor-copy" type="button" class="primary-action">Copiar coordenadas</button>
+      </div>
     </div>
   </main>
   <dialog id="quiz" aria-labelledby="quiz-title">
@@ -105,6 +113,6 @@
   <script src="platform.js?v=32"></script>
   <script src="practice.js?v=32"></script>
   <script src="levels.js?v=34"></script>
-  <script src="app.js?v=32"></script>
+  <script src="app.js?v=36"></script>
 </body>
 </html>
