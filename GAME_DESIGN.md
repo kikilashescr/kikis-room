@@ -21,14 +21,23 @@ Juego cozy de organización y decoración para iPad. La jugadora abre cajas, des
 
 ## Habitaciones jugables actuales
 
-Actualmente el juego cuenta con **4 habitaciones jugables** que forman un recorrido continuo:
+Actualmente el juego cuenta con **13 habitaciones jugables** que forman un recorrido continuo:
 
 | # | ID (`localStorage`) | Habitación | Piezas | Cajas | Celebración | Siguiente destino (`nextLabel`) |
 | --- | --- | --- | ---: | --- | --- | --- |
 | 1 | `atico` | **El rincón de Kiki** | 12 | Muebles (0), Textiles (2), Decoración (6) | `sparkles` | Visitar la cafetería |
 | 2 | `cafe` | **La Cafetería Mágica** | 16 | Muebles (0), Cocina (2), Merienda (6), Encanto (10) | `hearts` | Visitar la tienda |
 | 3 | `pociones` | **La Tienda de Pociones** | 20 | Muebles (0), Taller (3), Cristales (7), Jardín (11), Luz (15) | `constellation` | Visitar el jardín |
-| 4 | `jardin` | **El Jardín de las Mariposas** | 16 | Muebles (0), Jardinería (2), Picnic (6), Mariposas (10) | `butterflies` | Volver al inicio |
+| 4 | `jardin` | **El Jardín de las Mariposas** | 16 | Muebles (0), Jardinería (2), Picnic (6), Mariposas (10) | `butterflies` | Visitar la biblioteca |
+| 5 | `biblioteca` | **La Biblioteca de las Nubes** | 20 | Muebles (0), Libros (3), Lectura (7), Calidez (11), Magia (15) | `pages` | Visitar el lago |
+| 6 | `lago` | **La Casita junto al Lago** | 20 | Estructura (0), Chimenea (3), Muelle (7), Naturaleza (11), Noche (15) | `ripples` | Visitar la panadería |
+| 7 | `panaderia` | **La Panadería de la Luna** | 20 | Muebles (0), Horno (3), Ingredientes (7), Dulces (11), Decoración (15) | `steam` | Visitar el invernadero |
+| 8 | `invernadero` | **El Invernadero de Cristal** | 20 | Bancos (0), Tierras (3), Plantas (7), Agua y luz (11), Encanto (15) | `petals` | Visitar el estudio |
+| 9 | `estudio` | **El Estudio de Pintura** | 20 | Muebles (0), Lienzos (3), Pinturas (7), Taller (11), Inspiración (15) | `brushes` | Visitar la sala de música |
+| 10 | `musica` | **La Sala de Música** | 20 | Escenario (0), Instrumentos (3), Partituras (7), Asientos (11), Ambiente (15) | `notes` | Visitar el taller de costura |
+| 11 | `costura` | **El Taller de Costura** | 20 | Muebles (0), Tela (3), Hilos (7), Herramientas (11), Detalles (15) | `ribbons` | Subir al expreso nocturno |
+| 12 | `tren` | **El Vagón del Expreso Nocturno** | 19 | Cabina (0), Equipaje (3), Descanso (7), Viaje (11), Detalles (15) | `lanterns` | Visitar el observatorio |
+| 13 | `observatorio` | **El Observatorio de las Estrellas** | 27 | Muebles (0), Observación (4), Escritorio (8), Librero (12), Magia (16), Descanso (20), Decoración (24) | `constellation` | Volver al inicio |
 
 ### 1. El rincón de Kiki (`atico`)
 Habitación insignia de inicio: un ático al atardecer con ventanal a la izquierda donde Kiki organiza su refugio personal.
@@ -57,14 +66,13 @@ Un jardín luminoso preparado para recibir mariposas y disfrutar un picnic junto
 - **Posiciones alternativas**: Guantes, Plantita y Manta.
 - **Cierre**: *«¡El jardín está lleno de vida! Chester encontró su rincón favorito.»*
 
+### El Observatorio de las Estrellas (`observatorio`)
+
+El nivel usa el fondo vacío y los sprites independientes de `KikisRoom_Observatory_Assets`. Kiki y Chester acompañan la escena; los 27 objetos jugables se ordenan en siete cajas: Muebles, Observación, Escritorio, Librero, Magia, Descanso y Decoración. Las piezas de escritorio y librero requieren que su mueble ya esté colocado; la manta y el almohadón requieren el banquito. La miniatura usa la ilustración completa de referencia.
+
 ## Próximas habitaciones
 
-Planificadas como futuras expansiones del recorrido (mostradas como *Próximamente* en el selector):
-
-- **La Biblioteca de las Nubes**
-- **La Casita junto al Lago**
-
-*(La antigua idea provisional de «La Torre del Astrónomo» queda descartada.)*
+Las 13 habitaciones del recorrido están implementadas. No hay expansiones adicionales anunciadas.
 
 ## Mecánica de juego
 

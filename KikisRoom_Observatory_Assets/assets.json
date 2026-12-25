@@ -1,0 +1,417 @@
+{
+  "name": "Kiks Room - Magical Observatory",
+  "background": {
+    "file": "background/observatory_empty.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "reference": "reference/original_observatory.png",
+  "spriteCount": 31,
+  "notes": "Standalone PNG sprites. Anchors and zones are suggestions; adjust scale and draw order for your game. Kiki with spyglass is an alternate pose.",
+  "sprites": [
+    {
+      "category": "characters",
+      "file": "sprites/characters/chester.png",
+      "id": "chester",
+      "width": 424,
+      "height": 420,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "floor_center_right"
+    },
+    {
+      "category": "characters",
+      "file": "sprites/characters/kiki.png",
+      "id": "kiki",
+      "width": 396,
+      "height": 707,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "floor_right"
+    },
+    {
+      "category": "characters",
+      "file": "sprites/characters/kiki_with_spyglass.png",
+      "id": "kiki_with_spyglass",
+      "width": 364,
+      "height": 527,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "floor_right",
+      "alternateOf": "kiki"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/comet_plush.png",
+      "id": "comet_plush",
+      "width": 412,
+      "height": 273,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "floor_right"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/hanging_star.png",
+      "id": "hanging_star",
+      "width": 183,
+      "height": 219,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "suggestedZone": "ceiling_trim"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/knitted_blanket.png",
+      "id": "knitted_blanket",
+      "width": 336,
+      "height": 322,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bench"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/moon_phase_rug.png",
+      "id": "moon_phase_rug",
+      "width": 561,
+      "height": 310,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "suggestedZone": "floor_center"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/moon_pillow.png",
+      "id": "moon_pillow",
+      "width": 389,
+      "height": 373,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bench"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/night_blooming_plant.png",
+      "id": "night_blooming_plant",
+      "width": 370,
+      "height": 481,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "floor_right"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/planetary_mobile.png",
+      "id": "planetary_mobile",
+      "width": 430,
+      "height": 339,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "suggestedZone": "dome_center"
+    },
+    {
+      "category": "decor",
+      "file": "sprites/decor/star_garland.png",
+      "id": "star_garland",
+      "width": 622,
+      "height": 242,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0
+      },
+      "suggestedZone": "ceiling_trim"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/armillary_sphere.png",
+      "id": "armillary_sphere",
+      "width": 266,
+      "height": 350,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/compass.png",
+      "id": "compass",
+      "width": 215,
+      "height": 239,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/diary.png",
+      "id": "diary",
+      "width": 310,
+      "height": 247,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/handheld_spyglass.png",
+      "id": "handheld_spyglass",
+      "width": 418,
+      "height": 172,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/hot_chocolate.png",
+      "id": "hot_chocolate",
+      "width": 230,
+      "height": 339,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/moon_lamp.png",
+      "id": "moon_lamp",
+      "width": 253,
+      "height": 320,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/open_star_atlas.png",
+      "id": "open_star_atlas",
+      "width": 471,
+      "height": 213,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "desk",
+      "file": "sprites/desk/star_cookies.png",
+      "id": "star_cookies",
+      "width": 309,
+      "height": 199,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "desktop"
+    },
+    {
+      "category": "furniture",
+      "file": "sprites/furniture/bookcase.png",
+      "id": "bookcase",
+      "width": 328,
+      "height": 515,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "left_niche"
+    },
+    {
+      "category": "furniture",
+      "file": "sprites/furniture/telescope.png",
+      "id": "telescope",
+      "width": 294,
+      "height": 514,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "right_window"
+    },
+    {
+      "category": "furniture",
+      "file": "sprites/furniture/upholstered_bench.png",
+      "id": "upholstered_bench",
+      "width": 578,
+      "height": 257,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "front_of_desk"
+    },
+    {
+      "category": "furniture",
+      "file": "sprites/furniture/writing_desk.png",
+      "id": "writing_desk",
+      "width": 691,
+      "height": 287,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "under_center_windows"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/celestial_globe.png",
+      "id": "celestial_globe",
+      "width": 257,
+      "height": 340,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/crystal_cloche.png",
+      "id": "crystal_cloche",
+      "width": 253,
+      "height": 334,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/single_book.png",
+      "id": "single_book",
+      "width": 189,
+      "height": 288,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/stacked_books.png",
+      "id": "stacked_books",
+      "width": 370,
+      "height": 210,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/star_lamp.png",
+      "id": "star_lamp",
+      "width": 277,
+      "height": 258,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/storage_box.png",
+      "id": "storage_box",
+      "width": 327,
+      "height": 266,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/trailing_plant.png",
+      "id": "trailing_plant",
+      "width": 233,
+      "height": 360,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    },
+    {
+      "category": "shelf",
+      "file": "sprites/shelf/upright_books.png",
+      "id": "upright_books",
+      "width": 345,
+      "height": 280,
+      "hasAlpha": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "suggestedZone": "bookcase_shelf"
+    }
+  ]
+}

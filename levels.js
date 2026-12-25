@@ -76,6 +76,7 @@ const KikiLevels = (() => {
         box: String(box ?? '').trim(),
         crop: Array.isArray(crop) ? crop.slice(0, 4).map(Number) : null,
         image: isNonEmptyString(meta.image) ? meta.image.trim() : null,
+        fit: ['fill', 'repeat-x'].includes(meta.fit) ? meta.fit : 'contain',
         bounds: Array.isArray(bounds) ? bounds.slice(0, 4).map(Number) : null,
         support: isNonEmptyString(support) ? support.trim() : null,
         zIndex: isFiniteNumber(meta.zIndex) ? meta.zIndex : null,
@@ -93,6 +94,7 @@ const KikiLevels = (() => {
       box: String(piece.box ?? '').trim(),
       crop: Array.isArray(piece.crop) ? piece.crop.slice(0, 4).map(Number) : null,
       image: isNonEmptyString(piece.image) ? piece.image.trim() : null,
+      fit: ['fill', 'repeat-x'].includes(piece.fit) ? piece.fit : 'contain',
       bounds: Array.isArray(piece.bounds) ? piece.bounds.slice(0, 4).map(Number) : null,
       support: isNonEmptyString(piece.support) ? piece.support.trim() : null,
       zIndex: isFiniteNumber(piece.zIndex) ? piece.zIndex : null,
@@ -120,6 +122,7 @@ const KikiLevels = (() => {
 
     return {
       image: isNonEmptyString(scene.image) ? scene.image.trim() : DEFAULT_SCENE.image,
+      thumbImage: isNonEmptyString(scene.thumbImage) ? scene.thumbImage.trim() : '',
       alt: typeof scene.alt === 'string' ? scene.alt.trim() : (fallbackAlt || ''),
       bgPosition,
       bgSize,
@@ -1340,8 +1343,8 @@ const KikiLevels = (() => {
       sheet: 'tren-piezas',
       size: [864, 1152],
       intro: '¡Última parada antes del observatorio! ¿Acomodamos nuestro camarote?',
-      ending: '¡Qué viaje tan mágico bajo las estrellas! Ya casi llegamos al observatorio.',
-      nextLabel: 'Volver al inicio',
+      ending: '¡Qué viaje tan mágico bajo las estrellas! El observatorio ya está a la vista.',
+      nextLabel: 'Visitar el observatorio',
       scene: {
         image: 'generated_images/tren.png',
         alt: 'Camarote vintage de tren nocturno con ventanal estrellado y rejilla de latón',
@@ -1410,6 +1413,97 @@ const KikiLevels = (() => {
         { id: 'walllamp', label: 'Lamparita', box: 'details', crop: [44, 961, 130, 147], bounds: [48, 33.5, 7.2, 8.8] },
         { id: 'mug', label: 'Chocolate', box: 'details', crop: [267, 946, 127, 162], bounds: [13.8, 63.5, 4.5, 5.5], support: 'trunk' },
         { id: 'mask', label: 'Antifaz', box: 'details', crop: [454, 975, 173, 117], bounds: [46, 83, 5.5, 3.8], support: 'table' }
+      ]
+    }),
+    defineLevel({
+      id: 'observatorio',
+      name: 'El Observatorio de las Estrellas',
+      sheet: 'observatorio-assets',
+      size: [1536, 1024],
+      intro: '¡Llegamos al observatorio! Abrí Muebles para preparar la habitación.',
+      ending: '¡El observatorio está listo para mirar las estrellas!',
+      nextLabel: 'Volver al inicio',
+      scene: {
+        image: 'KikisRoom_Observatory_Assets/background/observatory_empty.png',
+        thumbImage: 'KikisRoom_Observatory_Assets/reference/original_observatory.png',
+        alt: 'Observatorio abovedado de madera con ventanales al cielo nocturno y espacio vacío para decorar',
+        bgPosition: 'center center',
+        bgSize: 'cover',
+        thumbPosition: 'center center',
+        thumbSize: 'cover',
+        aspectRatio: '3 / 2',
+        celebration: 'constellation'
+      },
+      companions: [
+        {
+          id: 'chester',
+          alt: 'Chester acompaña a Kiki en el observatorio',
+          image: 'KikisRoom_Observatory_Assets/sprites/characters/chester.png',
+          bgPosition: 'center center',
+          bgSize: 'contain',
+          left: 53.5,
+          bottom: 16,
+          height: 24,
+          aspectRatio: '0.96 / 1'
+        },
+        {
+          id: 'kiki',
+          alt: 'Kiki mira las estrellas con su catalejo',
+          image: 'KikisRoom_Observatory_Assets/sprites/characters/kiki_with_spyglass.png',
+          bgPosition: 'center center',
+          bgSize: '100% 100%',
+          left: 66,
+          bottom: 14.5,
+          height: 50.5,
+          aspectRatio: '0.59 / 1',
+          zIndex: 5
+        }
+      ],
+      clue: null,
+      boxes: {
+        furniture: ['Muebles', 0],
+        observing: ['Observación', 4],
+        desk: ['Escritorio', 7],
+        shelves: ['Librero', 11],
+        magic: ['Magia', 15],
+        rest: ['Descanso', 19],
+        decor: ['Decoración', 23]
+      },
+      alternatives: {},
+      pieces: [
+        { id: 'desk', label: 'Escritorio', box: 'furniture', image: 'KikisRoom_Observatory_Assets/sprites/furniture/writing_desk.png', bounds: [20.4, 56, 41.2, 24], fit: 'fill' },
+        { id: 'bookcase', label: 'Librero', box: 'furniture', image: 'KikisRoom_Observatory_Assets/sprites/furniture/bookcase.png', bounds: [0, 10, 17, 72], fit: 'fill' },
+        { id: 'telescope', label: 'Telescopio', box: 'furniture', image: 'KikisRoom_Observatory_Assets/sprites/furniture/telescope.png', bounds: [81.2, 32, 16, 58], fit: 'fill' },
+        { id: 'bench', label: 'Banquito', box: 'furniture', image: 'KikisRoom_Observatory_Assets/sprites/furniture/upholstered_bench.png', bounds: [29.2, 68, 22.7, 16] },
+
+        { id: 'atlas', label: 'Atlas estelar', box: 'observing', image: 'KikisRoom_Observatory_Assets/sprites/desk/open_star_atlas.png', bounds: [34.5, 53.4, 14, 5.7], support: 'desk', fit: 'fill' },
+        { id: 'armillary', label: 'Esfera armilar', box: 'observing', image: 'KikisRoom_Observatory_Assets/sprites/desk/armillary_sphere.png', bounds: [53.4, 41.5, 8.4, 18], support: 'desk' },
+        { id: 'compass', label: 'Brújula', box: 'observing', image: 'KikisRoom_Observatory_Assets/sprites/desk/compass.png', bounds: [48.6, 55.5, 3.4, 3.8], support: 'desk' },
+
+        { id: 'moon_lamp', label: 'Lámpara lunar', box: 'desk', image: 'KikisRoom_Observatory_Assets/sprites/desk/moon_lamp.png', bounds: [22.2, 45.2, 6.3, 13], support: 'desk' },
+        { id: 'hot_chocolate', label: 'Chocolate caliente', box: 'desk', image: 'KikisRoom_Observatory_Assets/sprites/desk/hot_chocolate.png', bounds: [30, 50.5, 4.8, 8.3], support: 'desk', fit: 'fill' },
+        { id: 'cookies', label: 'Galletas de estrella', box: 'desk', image: 'KikisRoom_Observatory_Assets/sprites/desk/star_cookies.png', bounds: [28.2, 55.7, 5.3, 3.6], support: 'desk', fit: 'fill' },
+        { id: 'diary', label: 'Diario celeste', box: 'desk', image: 'KikisRoom_Observatory_Assets/sprites/desk/diary.png', bounds: [52.1, 53.5, 3.8, 5.4], support: 'desk' },
+
+        { id: 'upright_books', label: 'Libros', box: 'shelves', image: 'KikisRoom_Observatory_Assets/sprites/shelf/upright_books.png', bounds: [2.6, 33.4, 8, 7.2], support: 'bookcase', fit: 'fill' },
+        { id: 'stacked_books', label: 'Libros apilados', box: 'shelves', image: 'KikisRoom_Observatory_Assets/sprites/shelf/stacked_books.png', bounds: [6, 33.4, 9.5, 5], support: 'bookcase', fit: 'fill' },
+        { id: 'single_book', label: 'Libro de constelaciones', box: 'shelves', image: 'KikisRoom_Observatory_Assets/sprites/shelf/single_book.png', bounds: [4.2, 56, 3.2, 7.5], support: 'bookcase', fit: 'fill' },
+        { id: 'storage_box', label: 'Caja de recuerdos', box: 'shelves', image: 'KikisRoom_Observatory_Assets/sprites/shelf/storage_box.png', bounds: [11.8, 79, 4.6, 5.5], support: 'bookcase', fit: 'fill' },
+
+        { id: 'star_lamp', label: 'Lámpara de estrella', box: 'magic', image: 'KikisRoom_Observatory_Assets/sprites/shelf/star_lamp.png', bounds: [7, 19.6, 6, 11], support: 'bookcase', fit: 'fill' },
+        { id: 'crystal_cloche', label: 'Cristal bajo cúpula', box: 'magic', image: 'KikisRoom_Observatory_Assets/sprites/shelf/crystal_cloche.png', bounds: [9.4, 42, 6, 14], support: 'bookcase', fit: 'fill' },
+        { id: 'celestial_globe', label: 'Globo celeste', box: 'magic', image: 'KikisRoom_Observatory_Assets/sprites/shelf/celestial_globe.png', bounds: [6.5, 53.5, 7, 15.5], support: 'bookcase', fit: 'fill' },
+        { id: 'trailing_plant', label: 'Planta colgante', box: 'magic', image: 'KikisRoom_Observatory_Assets/sprites/shelf/trailing_plant.png', bounds: [0.2, 13, 8.8, 35], support: 'bookcase', fit: 'fill' },
+
+        { id: 'blanket', label: 'Manta tejida', box: 'rest', image: 'KikisRoom_Observatory_Assets/sprites/decor/knitted_blanket.png', bounds: [37, 67, 13, 15], support: 'bench', fit: 'fill' },
+        { id: 'moon_pillow', label: 'Almohadón de luna', box: 'rest', image: 'KikisRoom_Observatory_Assets/sprites/decor/moon_pillow.png', bounds: [31.6, 61.8, 6, 9.8], support: 'bench', fit: 'fill' },
+        { id: 'moon_rug', label: 'Alfombra de fases lunares', box: 'rest', image: 'KikisRoom_Observatory_Assets/sprites/decor/moon_phase_rug.png', bounds: [18.4, 79.2, 43, 20], fit: 'fill' },
+        { id: 'comet_plush', label: 'Peluche cometa', box: 'rest', image: 'KikisRoom_Observatory_Assets/sprites/decor/comet_plush.png', bounds: [84.5, 78, 14, 9], fit: 'fill' },
+
+        { id: 'planetary_mobile', label: 'Móvil planetario', box: 'decor', image: 'KikisRoom_Observatory_Assets/sprites/decor/planetary_mobile.png', bounds: [35, 2.3, 23, 20], fit: 'fill' },
+        { id: 'star_garland', label: 'Guirnalda de estrellas', box: 'decor', image: 'KikisRoom_Observatory_Assets/sprites/decor/star_garland.png', bounds: [0, 8.5, 100, 10], fit: 'repeat-x' },
+        { id: 'hanging_star', label: 'Estrella colgante', box: 'decor', image: 'KikisRoom_Observatory_Assets/sprites/decor/hanging_star.png', bounds: [3, 1.5, 5, 7] },
+        { id: 'night_plant', label: 'Planta de noche', box: 'decor', image: 'KikisRoom_Observatory_Assets/sprites/decor/night_blooming_plant.png', bounds: [88.5, 55.2, 10.8, 34], fit: 'fill' }
       ]
     })
   ];

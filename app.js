@@ -252,8 +252,9 @@ function buildRoomsMenu() {
       const thumb = document.createElement('span');
       thumb.className = 'room-thumb';
       thumb.setAttribute('aria-hidden', 'true');
-      if (data.scene?.image) {
-        thumb.style.backgroundImage = `url(${data.scene.image})`;
+      const thumbImage = data.scene?.thumbImage || data.scene?.image;
+      if (thumbImage) {
+        thumb.style.backgroundImage = `url(${thumbImage})`;
         thumb.style.backgroundPosition = data.scene.thumbPosition || data.scene.bgPosition || 'center center';
         thumb.style.backgroundSize = data.scene.thumbSize || data.scene.bgSize || 'cover';
         thumb.style.backgroundRepeat = 'no-repeat';
@@ -289,14 +290,17 @@ function updateMenu() {
 buildRoomsMenu();
 updateMenu();
 
-function createPieceArt(piece) {
+function createPieceArt(piece, forRoom = false) {
   const art = document.createElement('span');
   art.className = 'sprite';
   art.style.backgroundRepeat = 'no-repeat';
 
   if (piece.image) {
     art.style.backgroundImage = `url(${piece.image})`;
-    art.style.backgroundSize = 'contain';
+    art.style.backgroundSize = forRoom && piece.fit === 'fill'
+      ? '100% 100%'
+      : forRoom && piece.fit === 'repeat-x' ? '17% 100%' : 'contain';
+    if (forRoom && piece.fit === 'repeat-x') art.style.backgroundRepeat = 'repeat-x';
     art.style.backgroundPosition = 'center center';
     return art;
   }
@@ -443,7 +447,7 @@ function loadLevel(i, { showCompletion = false } = {}) {
       width: width + '%',
       height: height + '%'
     });
-    target.append(createPieceArt(piece));
+    target.append(createPieceArt(piece, true));
     room.insertBefore(target, fxLayer);
     targets.push(target);
 
